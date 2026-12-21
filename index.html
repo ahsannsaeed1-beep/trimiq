@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="TRIMIQ — AI Grooming Intelligence. An investor-grade mobile app prototype for salons and barbershops: consent-first simulated face scanning, customer memory, haircut history and AI hairstyle discovery. Sample data only.">
+<link rel="icon" href="data:,">
+<title>TRIMIQ — AI Salon App Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b09; --bg2:#101210; --panel:#161814; --panel2:#1c1f1a; --line:rgba(244,239,228,.1);
+  --ivory:#f4efe4; --ivory2:#d8d2c2; --muted:#9aa091; --lime:#c6f542; --lime2:#9fe870; --lime-ink:#16210a;
+  --amber:#e8c476; --red:#ff8a7a; --radius:20px;
+  --font:"Manrope",system-ui,sans-serif; --display:"Sora",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ivory);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+::selection{background:var(--lime);color:var(--lime-ink)}
+
+/* ---------- desktop stage ---------- */
+.stage{max-width:1320px;margin:0 auto;padding:44px 40px 64px;display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:56px;align-items:start;position:relative}
+.stage::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(720px 480px at 78% 8%,rgba(198,245,66,.09),transparent 60%),radial-gradient(640px 520px at 8% 90%,rgba(232,196,118,.06),transparent 60%)}
+.investor{position:relative;padding-top:18px;min-width:0}
+.brandrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:.14em}
+.logo em{font-style:normal;color:var(--lime)}
+.tagline{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;color:var(--ivory2);background:rgba(244,239,228,.04)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.investor h1{font-family:var(--display);font-size:clamp(38px,4.6vw,62px);line-height:1.04;font-weight:800;letter-spacing:-.02em;margin:34px 0 20px}
+.investor h1 .hl{color:var(--lime)}
+.investor .lede{font-size:17.5px;line-height:1.65;color:var(--ivory2);max-width:58ch}
+.demo-guide{margin-top:30px;border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:linear-gradient(160deg,rgba(198,245,66,.07),rgba(244,239,228,.02))}
+.demo-guide h2{font-family:var(--display);font-size:15px;letter-spacing:.02em;margin-bottom:4px}
+.demo-guide p{font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:14px}
+.guide-btns{display:flex;flex-wrap:wrap;gap:9px}
+.gbtn{border:1px solid rgba(198,245,66,.4);color:var(--ivory);border-radius:999px;padding:10px 16px;font-weight:800;font-size:13.5px;transition:.2s;background:rgba(198,245,66,.06)}
+.gbtn:hover{background:var(--lime);color:var(--lime-ink)}
+.gbtn.solid{background:var(--lime);color:var(--lime-ink)}
+.gbtn.solid:hover{background:var(--lime2)}
+.section{margin-top:44px}
+.section h2{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:12px;letter-spacing:-.01em}
+.section p{color:var(--ivory2);line-height:1.7;font-size:15.5px;max-width:62ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--panel)}
+.step .num{font-family:var(--mono);color:var(--lime);font-size:12px;letter-spacing:.18em}
+.step h3{font-family:var(--display);font-size:16px;margin:10px 0 7px}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.card-x{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--panel)}
+.card-x h3{font-family:var(--display);font-size:16px;margin-bottom:10px}
+.card-x ul{list-style:none;display:grid;gap:9px}
+.card-x li{font-size:14px;color:var(--ivory2);line-height:1.55;padding-left:20px;position:relative}
+.card-x li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:2px;background:var(--lime)}
+.privacy{border-color:rgba(198,245,66,.35);background:linear-gradient(160deg,rgba(198,245,66,.08),transparent)}
+.investor footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* ---------- phone ---------- */
+.phone-wrap{position:sticky;top:28px;justify-self:center}
+.phone{position:relative;width:402px;max-width:100%;height:min(868px,calc(100dvh - 56px));min-height:640px;background:var(--bg2);border-radius:52px;border:1px solid rgba(244,239,228,.18);box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 10px #171915,0 0 70px rgba(198,245,66,.07);overflow:hidden}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:29px;background:#000;border-radius:999px;z-index:60;pointer-events:none}
+.statusbar{position:absolute;top:0;left:0;right:0;height:48px;z-index:55;display:flex;align-items:center;justify-content:space-between;padding:8px 28px 0;font-size:13.5px;font-weight:800;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.statusbar .sicons{display:flex;gap:6px;align-items:center}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:58px 20px 108px;display:none;scrollbar-width:none;background:radial-gradient(420px 300px at 85% -5%,rgba(198,245,66,.1),transparent 60%),var(--bg2)}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:block;animation:screenIn .38s ease}
+.screen.splash.active{display:flex}
+@keyframes screenIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.screen.no-nav{padding-bottom:28px}
+@media (prefers-reduced-motion:reduce){.screen{transition:none}.scanline{animation:none!important}}
+
+/* app atoms */
+.app-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.app-head .grow{flex:1;min-width:0}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime)}
+h2.title{font-family:var(--display);font-size:25px;font-weight:800;letter-spacing:-.015em;line-height:1.15;margin-top:3px}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:5px}
+.icon-btn{width:42px;height:42px;flex:none;border-radius:14px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;position:relative;transition:.2s}
+.icon-btn:hover{border-color:rgba(198,245,66,.5)}
+.icon-btn svg{width:19px;height:19px}
+.icon-btn .badge{position:absolute;top:-4px;right:-4px;background:var(--lime);color:var(--lime-ink);font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
+.avatar{border-radius:50%;object-fit:cover;flex:none;background:var(--panel2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border-radius:16px;padding:15px 18px;font-weight:800;font-size:15px;transition:.2s;border:1px solid transparent}
+.btn svg{width:18px;height:18px}
+.btn-lime{background:var(--lime);color:var(--lime-ink)}
+.btn-lime:hover{background:var(--lime2)}
+.btn-lime:disabled{opacity:.38;cursor:not-allowed}
+.btn-ghost{border-color:var(--line);background:var(--panel);color:var(--ivory)}
+.btn-ghost:hover{border-color:rgba(198,245,66,.5)}
+.btn-sm{width:auto;padding:10px 16px;font-size:13.5px;border-radius:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px}
+.sample-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(232,196,118,.4);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.notice{display:flex;gap:11px;border:1px solid rgba(232,196,118,.35);background:rgba(232,196,118,.07);border-radius:16px;padding:13px 15px;font-size:13px;line-height:1.55;color:var(--ivory2)}
+.notice svg{width:18px;height:18px;flex:none;color:var(--amber);margin-top:1px}
+.notice.lime{border-color:rgba(198,245,66,.35);background:rgba(198,245,66,.06)}
+.notice.lime svg{color:var(--lime)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted)} .small{font-size:12.5px} .bold{font-weight:800}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}
+.sec-head h3{font-family:var(--display);font-size:17px;font-weight:700}
+.link-btn{color:var(--lime);font-weight:800;font-size:13px;padding:6px 2px;min-height:36px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700;color:var(--ivory2);transition:.18s;min-height:38px}
+.chip:hover{border-color:rgba(198,245,66,.5)}
+.chip.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.04em;margin-bottom:7px;color:var(--ivory2)}
+.field input,.field select,.field textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px;color:var(--ivory);font:inherit;font-size:15px;min-height:50px}
+.field textarea{min-height:84px;resize:vertical}
+.field input::placeholder{color:#6d7263}
+.field .err{display:none;color:var(--red);font-size:12.5px;font-weight:700;margin-top:6px}
+.field.invalid input{border-color:var(--red)}
+.field.invalid .err{display:block}
+.searchbar{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 15px;min-height:52px}
+.searchbar svg{width:18px;height:18px;color:var(--muted);flex:none}
+.searchbar input{flex:1;min-width:0;background:none;border:0;color:var(--ivory);font:inherit;font-size:15px;min-height:50px}
+.searchbar input:focus{outline:none}
+.searchbar:focus-within{border-color:rgba(198,245,66,.55)}
+.switch{width:52px;height:31px;flex:none;border-radius:999px;background:#2c302a;position:relative;transition:.2s;border:1px solid var(--line)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:var(--ivory2);transition:.2s}
+.switch[aria-pressed="true"]{background:var(--lime)}
+.switch[aria-pressed="true"]::after{left:24px;background:var(--lime-ink)}
+
+/* bottom nav */
+.bottomnav{position:absolute;left:14px;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;background:rgba(22,24,20,.92);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;display:flex;padding:9px 8px;transition:opacity .3s,transform .3s}
+.bottomnav.hidden{display:none}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:var(--muted);border-radius:18px;padding:7px 2px;min-height:52px;justify-content:center}
+.nav-item svg{width:21px;height:21px}
+.nav-item.on{color:var(--lime)}
+.nav-item.center .fab{width:50px;height:50px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;margin-top:-26px;box-shadow:0 10px 24px rgba(198,245,66,.35);border:4px solid var(--bg2)}
+.nav-item.center{color:var(--ivory)}
+.nav-item.center.on{color:var(--lime)}
+
+/* splash / onboarding / auth */
+.splash{padding:0;flex-direction:column}
+.splash .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.splash .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,9,.55),rgba(10,11,9,.1) 38%,rgba(10,11,9,.94) 78%)}
+.splash .content{position:relative;margin-top:auto;padding:26px 24px 34px}
+.splash .logo{font-size:44px}
+.splash .tag{font-family:var(--mono);letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--lime);margin:8px 0 16px}
+.splash p{color:var(--ivory2);line-height:1.65;font-size:15px;margin-bottom:22px;max-width:32ch}
+.scan-motif{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory2)}
+.scan-motif .frame{width:34px;height:34px;border:1.5px solid var(--lime);border-radius:10px;position:relative;flex:none}
+.scan-motif .frame::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:1.5px;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.onboard-img{width:100%;height:340px;object-fit:cover;border-radius:26px;border:1px solid var(--line)}
+.dots{display:flex;gap:7px;justify-content:center;margin:20px 0}
+.dots button{width:26px;height:26px;display:grid;place-items:center;min-height:26px}
+.dots i{width:8px;height:8px;border-radius:999px;background:#3a3e36;transition:.25s;display:block}
+.dots button.on i{width:26px;background:var(--lime)}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:5px;gap:5px}
+.seg button{flex:1;border-radius:12px;padding:11px;font-weight:800;font-size:14px;color:var(--muted);min-height:44px}
+.seg button.on{background:var(--lime);color:var(--lime-ink)}
+.role-cards{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.role-card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:16px;text-align:left;transition:.2s}
+.role-card svg{width:24px;height:24px;color:var(--lime);margin-bottom:9px}
+.role-card b{display:block;font-family:var(--display);font-size:15px;margin-bottom:4px}
+.role-card span{font-size:12px;color:var(--muted);line-height:1.5;display:block}
+.role-card.on{border-color:var(--lime);background:rgba(198,245,66,.07)}
+
+/* dashboard */
+.scan-cta{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(198,245,66,.35);text-align:left;width:100%;padding:0;display:block}
+.scan-cta img{width:100%;height:172px;object-fit:cover}
+.scan-cta .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,9,.92) 30%,rgba(10,11,9,.25))}
+.scan-cta .txt{position:absolute;inset:0;padding:19px;display:flex;flex-direction:column;justify-content:center;max-width:78%}
+.scan-cta h3{font-family:var(--display);font-size:20px;line-height:1.2;margin:5px 0 6px}
+.scan-cta p{font-size:12.5px;color:var(--ivory2);line-height:1.5}
+.scan-cta .go{margin-top:11px;display:inline-flex;align-items:center;gap:7px;background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:13px;border-radius:999px;padding:9px 15px;width:max-content}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px}
+.stat .v{font-family:var(--display);font-size:26px;font-weight:800}
+.stat .v em{font-style:normal;color:var(--lime)}
+.stat .l{font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.45}
+.bar{height:7px;border-radius:999px;background:#2b2f28;margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--lime2),var(--lime))}
+.appt{display:flex;gap:13px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px 14px;width:100%;text-align:left}
+.appt .time{font-family:var(--mono);font-size:12.5px;color:var(--lime);text-align:center;flex:none;width:46px;line-height:1.5}
+.appt .time span{display:block;color:var(--muted);font-size:10px}
+.stack{display:grid;gap:10px}
+.checkin{flex:none;border:1px solid rgba(198,245,66,.45);color:var(--lime);border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800;min-height:38px}
+.checkin.done{background:var(--lime);color:var(--lime-ink)}
+.activity{display:flex;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
+.activity:last-child{border-bottom:0}
+.activity .ic{width:36px;height:36px;flex:none;border-radius:12px;background:rgba(198,245,66,.1);color:var(--lime);display:grid;place-items:center}
+.activity .ic svg{width:17px;height:17px}
+
+/* scan */
+.scan-stage{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(198,245,66,.4);background:#000;aspect-ratio:4/4.6}
+.scan-stage.compact{aspect-ratio:4/3.45}
+.scan-stage img.face{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.scan-stage .darken{position:absolute;inset:0;background:radial-gradient(ellipse 62% 52% at 50% 44%,transparent 55%,rgba(5,6,5,.82) 100%)}
+.face-frame{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:62%;aspect-ratio:3/3.9;border:1.5px dashed rgba(198,245,66,.75);border-radius:50%}
+.face-frame::before,.face-frame::after{content:"";position:absolute;width:26px;height:26px;border:2.5px solid var(--lime)}
+.face-frame::before{left:-9px;top:6%;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.face-frame::after{right:-9px;bottom:6%;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.scanline{position:absolute;left:16%;right:16%;height:2.5px;background:var(--lime);box-shadow:0 0 18px 4px rgba(198,245,66,.65);border-radius:999px;top:14%;opacity:0}
+.scanning .scanline{opacity:1;animation:sweep 1.5s ease-in-out infinite alternate}
+@keyframes sweep{from{top:13%}to{top:76%}}
+.landmark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 9px var(--lime);opacity:0;transform:scale(.4);transition:.35s}
+.scanning .landmark{opacity:1;transform:scale(1)}
+.scan-hud{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(10,11,9,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+.scan-hud .pct{font-family:var(--mono);color:var(--lime);font-size:13px}
+.consent-row{display:flex;gap:13px;align-items:center}
+.result-hero{text-align:center;padding:8px 0 4px}
+.result-hero .ring{width:132px;height:132px;margin:0 auto 14px;border-radius:50%;padding:4px;background:conic-gradient(var(--lime) 0 88%,#2b2f28 88% 100%);display:grid;place-items:center}
+.result-hero .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg2)}
+
+/* profile / history */
+.profile-hero{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+.profile-hero img{width:100%;height:300px;object-fit:cover;object-position:center 20%}
+.profile-hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgba(10,11,9,.94))}
+.profile-hero .txt{position:absolute;left:18px;right:18px;bottom:16px}
+.profile-hero h2{font-family:var(--display);font-size:27px;font-weight:800}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.meta{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.meta .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.meta .v{font-weight:800;font-size:14.5px;line-height:1.4}
+.pref-list{display:grid;gap:9px}
+.pref{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--ivory2)}
+.pref svg{width:17px;height:17px;color:var(--lime);flex:none;margin-top:2px}
+.ref-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ref-row button{border-radius:16px;overflow:hidden;border:1px solid var(--line);padding:0;position:relative}
+.ref-row img{width:100%;height:104px;object-fit:cover}
+.ref-row span{position:absolute;left:8px;bottom:8px;background:rgba(10,11,9,.8);font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px}
+.timeline{position:relative;padding-left:22px;display:grid;gap:14px}
+.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--lime),rgba(198,245,66,.08));border-radius:2px}
+.t-item{position:relative}
+.t-item::before{content:"";position:absolute;left:-22px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:3px solid var(--lime)}
+.t-card{display:flex;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px}
+.t-card img{width:76px;height:92px;border-radius:13px;object-fit:cover;flex:none}
+.t-card h4{font-family:var(--display);font-size:15px;line-height:1.3}
+.t-card p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:4px}
+.repeat{color:var(--lime);font-weight:800;font-size:12.5px;display:inline-flex;gap:6px;align-items:center;padding:7px 0;min-height:36px}
+.repeat svg{width:15px;height:15px}
+
+/* discover / styles */
+.face-analysis{display:flex;gap:15px;align-items:center;background:linear-gradient(150deg,rgba(198,245,66,.1),var(--panel));border:1px solid rgba(198,245,66,.35);border-radius:22px;padding:16px}
+.face-analysis .shape{width:74px;height:92px;flex:none;border:1.5px dashed var(--lime);border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:13px;color:var(--lime);text-align:center;padding:8px}
+.style-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.style-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;padding:0;position:relative;transition:.2s;width:100%}
+.style-card:hover{border-color:rgba(198,245,66,.5);transform:translateY(-2px)}
+.style-card img{width:100%;height:168px;object-fit:cover;object-position:center 18%}
+.style-card .body{padding:12px 13px 14px}
+.style-card h4{font-family:var(--display);font-size:14.5px;line-height:1.3}
+.style-card p{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.match{position:absolute;top:10px;left:10px;background:rgba(10,11,9,.85);border:1px solid rgba(198,245,66,.5);color:var(--lime);font-family:var(--mono);font-size:10.5px;font-weight:600;padding:5px 9px;border-radius:999px}
+.heart{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:rgba(10,11,9,.75);display:grid;place-items:center;color:var(--ivory)}
+.heart svg{width:18px;height:18px}
+.heart.on{color:var(--lime)}
+.heart.on svg{fill:var(--lime)}
+.ba{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/4.4;background:#000}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.ba .before{filter:grayscale(.85) brightness(.72)}
+.ba .after-wrap{position:absolute;inset:0;overflow:hidden}
+.ba .divider{position:absolute;top:0;bottom:0;width:2.5px;background:var(--lime);box-shadow:0 0 14px rgba(198,245,66,.7);z-index:3}
+.ba .knob{position:absolute;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;z-index:4;font-weight:900;font-size:15px;pointer-events:none}
+.ba .tag-b,.ba .tag-a{position:absolute;top:13px;z-index:4;background:rgba(10,11,9,.82);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.ba .tag-b{left:13px}.ba .tag-a{right:13px;color:var(--lime);border:1px solid rgba(198,245,66,.5)}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+
+/* booking */
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:14px;text-align:left;transition:.18s;width:100%}
+.opt b{display:block;font-size:14px;line-height:1.35}
+.opt span{font-size:12px;color:var(--muted);display:block;margin-top:3px;line-height:1.45}
+.opt.on{border-color:var(--lime);background:rgba(198,245,66,.07)}
+.barber-opt{display:flex;gap:11px;align-items:center}
+.initials{width:44px;height:44px;flex:none;border-radius:50%;background:rgba(198,245,66,.14);color:var(--lime);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:14px;border:1px solid rgba(198,245,66,.35)}
+.date-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.date-cell{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 2px;text-align:center;min-height:62px}
+.date-cell span{display:block;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.date-cell b{font-family:var(--display);font-size:16px;display:block;margin-top:3px}
+.date-cell.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.date-cell.on span{color:var(--lime-ink)}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.time-cell{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:11px 2px;font-weight:800;font-size:13px;min-height:44px}
+.time-cell.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.time-cell:disabled{opacity:.32;text-decoration:line-through}
+.summary{background:linear-gradient(150deg,rgba(198,245,66,.1),var(--panel));border:1px solid rgba(198,245,66,.35);border-radius:20px;padding:17px}
+.summary .line{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:13.5px}
+.summary .line span{color:var(--muted)} .summary .line b{text-align:right}
+.success-mark{width:88px;height:88px;margin:14px auto 18px;border-radius:50%;background:rgba(198,245,66,.12);border:1.5px solid var(--lime);display:grid;place-items:center;color:var(--lime)}
+.success-mark svg{width:40px;height:40px}
+
+/* sheet + toast */
+.sheet-wrap{position:absolute;inset:0;z-index:70;display:none}
+.sheet-wrap.open{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(4,5,4,.66);backdrop-filter:blur(3px)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#191b17;border-top:1px solid var(--line);border-radius:28px 28px 0 0;padding:14px 22px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:86%;overflow-y:auto;animation:rise .32s ease}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .grab{width:44px;height:5px;border-radius:999px;background:#3a3e36;margin:0 auto 16px}
+.sheet h3{font-family:var(--display);font-size:19px;margin-bottom:6px}
+.toast{position:absolute;left:20px;right:20px;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;background:var(--ivory);color:#171a12;border-radius:16px;padding:14px 16px;font-size:13.5px;font-weight:700;line-height:1.5;box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:none}
+.empty{text-align:center;padding:34px 20px;color:var(--muted);font-size:14px;line-height:1.6;border:1px dashed var(--line);border-radius:20px}
+.setting-row{display:flex;gap:13px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.setting-row:last-child{border-bottom:0}
+.setting-row b{display:block;font-size:14.5px}
+.setting-row span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
+.client-row{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;transition:.18s}
+.client-row:hover{border-color:rgba(198,245,66,.5)}
+.next-appt{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.next-appt img{width:100%;height:190px;object-fit:cover}
+.next-appt .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,9,.15),rgba(10,11,9,.93))}
+.next-appt .txt{position:absolute;left:18px;right:18px;bottom:16px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.quick{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px 4px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;font-weight:800;color:var(--ivory2);min-height:76px;justify-content:center}
+.quick svg{width:21px;height:21px;color:var(--lime)}
+
+@media (max-width:1020px){
+  .stage{grid-template-columns:1fr;padding:0;gap:0}
+  .investor{display:none}
+  .phone-wrap{position:static;width:100%}
+  .phone{width:100%;height:100dvh;min-height:0;border-radius:0;border:0;box-shadow:none}
+  .island{display:none}
+  .screen{padding-top:calc(20px + env(safe-area-inset-top,0px))}
+  .statusbar{display:none}
+}
+@media (max-width:420px){
+  .screen{padding-left:16px;padding-right:16px}
+  .style-card img{height:150px}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+<script src="d1.js"></script><script src="d2.js"></script><script src="d3.js"></script><script src="d4.js"></script><script src="d5.js"></script><script src="d6.js"></script><script>
+(function(){function sw(){document.querySelectorAll('img[src^="__IMGS["]').forEach(function(im){var k=im.getAttribute('src').slice(7,-1);if(window.__IMGS&&window.__IMGS[k])im.src=window.__IMGS[k];});}
+new MutationObserver(sw).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+setInterval(sw,400);document.addEventListener('DOMContentLoaded',sw);})();
+</script></head>
+<body>
+<main class="stage">
+  <!-- ================= INVESTOR PANEL (desktop) ================= -->
+  <section class="investor" aria-label="About the TRIMIQ prototype">
+    <div class="brandrow">
+      <div>
+        <div class="logo">TRIM<em>IQ</em></div>
+        <div class="tagline">AI Grooming Intelligence</div>
+      </div>
+      <span class="pill"><span class="dot"></span> Investor prototype · sample data</span>
+    </div>
+
+    <h1>The chair-side memory for <span class="hl">modern salons.</span></h1>
+    <p class="lede">Every barber knows the moment: a returning customer sits down, shrugs, and says <em>“same as last time — but a bit different.”</em> TRIMIQ gives the salon a memory. With the customer’s consent, a quick scan pulls up their profile, their last haircut, their preferences and saved references — then AI hairstyle discovery helps them choose what’s next, together, in the chair.</p>
+
+    <div class="demo-guide">
+      <h2>Try the prototype</h2>
+      <p>The phone is fully interactive. Jump straight to a moment in the story, or start from the splash screen and walk the whole journey.</p>
+      <div class="guide-btns">
+        <button class="gbtn solid" data-jump="scan">▶ Signature face scan</button>
+        <button class="gbtn" data-jump="dashboard">Barber dashboard</button>
+        <button class="gbtn" data-jump="custhome">Customer view</button>
+        <button class="gbtn" data-jump="discover">AI hairstyles</button>
+        <button class="gbtn" data-jump="splash">Restart from splash</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>The problem</h2>
+      <p>Customers often can’t describe the haircut they want, and salons rely on memory, paper cards or scattered phone photos. The result is guesswork in the chair, inconsistent results between visits, and a weaker reason to return to the same barber. TRIMIQ turns every visit into a remembered, repeatable, improvable record — owned by the customer, useful to the salon.</p>
+    </div>
+
+    <div class="section">
+      <h2>The signature scan</h2>
+      <div class="steps">
+        <div class="step"><div class="num">STEP 01</div><h3>Consent first</h3><p>The customer confirms consent before anything happens. No consent, no scan — manual lookup is always available instead.</p></div>
+        <div class="step"><div class="num">STEP 02</div><h3>Instant recognition</h3><p>A simulated scan in this prototype matches the returning customer and opens their profile in seconds, at the chair.</p></div>
+        <div class="step"><div class="num">STEP 03</div><h3>Decide together</h3><p>Last cut, preferences and saved references on screen — plus face-shape-aware style ideas to choose the next look.</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Two sides, one product</h2>
+      <div class="two">
+        <div class="card-x">
+          <h3>For barbers &amp; salons</h3>
+          <ul>
+            <li>Today’s appointments, check-in and chair utilisation at a glance</li>
+            <li>Customer memory: history, notes, preferred barber, saved references</li>
+            <li>“Repeat this haircut” rebooking in one tap</li>
+            <li>A reason for customers to return to the same chair</li>
+          </ul>
+        </div>
+        <div class="card-x">
+          <h3>For customers</h3>
+          <ul>
+            <li>Never struggle to explain a haircut again</li>
+            <li>Personal history, favourite styles and inspiration browsing</li>
+            <li>Face-shape-guided recommendations before booking</li>
+            <li>Control over their profile, preferences and consent</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>The opportunity</h2>
+      <p>TRIMIQ is designed as a per-salon platform: a subscription for the chair-side app, with natural expansion into booking, payments, product recommendations and multi-location customer records. The wedge is the moment every salon already has — the returning customer in the chair — and the asset it builds is a consented, structured grooming history that makes each next visit better than the last. Figures, pricing and rollout would be validated with salon partners; none are claimed here.</p>
+    </div>
+
+    <div class="section">
+      <div class="card-x privacy">
+        <h3>Privacy by design</h3>
+        <ul>
+          <li>This prototype uses a <strong>simulated scan</strong> — no camera is accessed, no biometric identification is implemented, and no face data is stored.</li>
+          <li>The production concept is consent-first: explicit customer consent, manual lookup as an equal alternative, and customer control over their profile.</li>
+          <li>All customers, metrics and appointments shown are clearly labelled sample data.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>TRIMIQ is a temporary placeholder identity for this concept and can be replaced with the final brand. Prototype prepared for discussion with investors, salon owners and potential partners.</footer>
+  </section>
+
+  <!-- ================= PHONE ================= -->
+  <div class="phone-wrap">
+    <div class="phone" id="phone" aria-label="TRIMIQ mobile app prototype">
+      <div class="island" aria-hidden="true"></div>
+      <div class="statusbar" aria-hidden="true"><span id="clock">9:41</span>
+        <span class="sicons">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".6"/></svg>
+        </span>
+      </div>
+
+      <!-- SPLASH -->
+      <section class="screen splash no-nav active" id="screen-splash" aria-label="Splash">
+        <img class="hero-img" src="__IMGS[k0]" alt="Barber cutting a client's hair in a dark, premium barbershop" loading="eager">
+        <div class="shade"></div>
+        <div class="content">
+          <div class="scan-motif"><span class="frame"></span> Consent-first customer recognition</div>
+          <div class="logo">TRIM<em>IQ</em></div>
+          <div class="tag">AI Grooming Intelligence</div>
+          <p>Your salon remembers every cut — so your next one is never a guess.</p>
+          <button class="btn btn-lime" data-go="onboard">Begin the demo</button>
+          <button class="btn btn-ghost" style="margin-top:10px;background:rgba(16,18,16,.72)" data-jump="scan">Skip to the face scan</button>
+          <p class="small muted" style="margin:16px 0 0;text-align:center">Placeholder brand · sample data · simulated scan</p>
+        </div>
+      </section>
+
+      <!-- ONBOARDING -->
+      <section class="screen no-nav" id="screen-onboard" aria-label="Onboarding">
+        <div class="app-head">
+          <div class="grow"><div class="kicker">Welcome to TRIMIQ</div><h2 class="title">How it works</h2></div>
+          <button class="link-btn" data-go="auth">Skip</button>
+        </div>
+        <img class="onboard-img" id="onboard-img" src="__IMGS[k1]" alt="Barber at work in an upscale barbershop" loading="eager">
+        <h3 id="onboard-title" style="font-family:var(--display);font-size:23px;margin:22px 0 9px;line-height:1.25"></h3>
+        <p id="onboard-text" class="sub" style="font-size:15px"></p>
+        <div class="dots" id="onboard-dots" role="tablist" aria-label="Onboarding slides"></div>
+        <button class="btn btn-lime" id="onboard-next">Continue</button>
+        <button class="btn btn-ghost" id="onboard-back" style="margin-top:10px">Back</button>
+      </section>
+
+      <!-- AUTH -->
+      <section class="screen no-nav" id="screen-auth" aria-label="Sign in">
+        <div class="app-head">
+          <button class="icon-btn" data-go="onboard" aria-label="Back to onboarding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="grow"><div class="logo" style="font-size:21px">TRIM<em>IQ</em></div><div class="sub" style="margin:0">AI Grooming Intelligence</div></div>
+          <span class="sample-tag">Demo</span>
+        </div>
+        <div class="seg" role="tablist" aria-label="Authentication">
+          <button id="tab-login" class="on" role="tab" aria-selected="true">Sign in</button>
+          <button id="tab-register" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <p class="sub" style="margin:16px 0 4px;font-weight:800;color:var(--ivory2)">I am using TRIMIQ as a…</p>
+        <div class="role-cards">
+          <button class="role-card on" id="role-barber" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8 20 19M8.5 16.2 20 5"/></svg>
+            <b>Barber / Salon</b><span>Dashboard, scanning, client memory</span>
+          </button>
+          <button class="role-card" id="role-customer" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+            <b>Customer</b><span>My history, styles &amp; booking</span>
+          </button>
+        </div>
+        <form id="auth-form" novalidate>
+          <div class="field" id="field-name" style="display:none">
+            <label for="auth-name">Full name</label>
+            <input id="auth-name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan">
+            <p class="err">Please enter your name (at least 2 characters).</p>
+          </div>
+          <div class="field" id="field-email">
+            <label for="auth-email">Email</label>
+            <input id="auth-email" type="email" autocomplete="email" placeholder="you@salon.com">
+            <p class="err">Please enter a valid email address.</p>
+          </div>
+          <div class="field" id="field-pass">
+            <label for="auth-pass">Password</label>
+            <input id="auth-pass" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+            <p class="err">Password must be at least 6 characters.</p>
+          </div>
+          <button class="btn btn-lime" type="submit" id="auth-submit">Sign in to demo</button>
+        </form>
+        <button class="link-btn" id="forgot" style="display:block;margin:8px auto 0">Forgot password?</button>
+        <div class="notice" style="margin-top:14px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <span><strong>Demo authentication.</strong> Nothing you type is sent or stored. Any valid email and a 6+ character password will open the prototype.</span>
+        </div>
+        <button class="btn btn-ghost" id="guest" style="margin-top:14px">Continue as guest demo</button>
+      </section>
+
+      <!-- BARBER DASHBOARD -->
+      <section class="screen" id="screen-dashboard" aria-label="Barber dashboard">
+        <div class="app-head">
+          <img class="avatar" src="__IMGS[k2]" alt="Jordan Ellis, master barber (sample)" width="48" height="48" loading="eager">
+          <div class="grow">
+            <div class="kicker" id="dash-date">Today</div>
+            <h2 class="title" style="font-size:21px">Morning, Jordan</h2>
+            <div class="sub" style="margin:0">Master Barber · Chair 2 <span class="sample-tag" style="margin-left:4px">Sample</span></div>
+          </div>
+          <button class="icon-btn" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9ZM10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="badge">3</span></button>
+          <button class="icon-btn" id="barber-menu" aria-label="Barber account and role switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+        </div>
+
+        <button class="scan-cta" data-go="scan" aria-label="Start consent-first face scan">
+          <img src="__IMGS[k3]" alt="Returning customer in the barber chair (sample)" loading="eager">
+          <span class="veil"></span>
+          <span class="txt">
+            <span class="kicker">Signature feature</span>
+            <h3>Scan a returning customer</h3>
+            <p>Consent first — then their last cut, preferences and saved styles, instantly.</p>
+            <span class="go">Start simulated scan →</span>
+          </span>
+        </button>
+        <div class="row" style="margin-top:11px">
+          <button class="btn btn-ghost btn-sm grow" data-go="clients">Manual customer lookup</button>
+          <button class="btn btn-ghost btn-sm grow" data-go="booking">New booking</button>
+        </div>
+
+        <div class="sec-head"><h3>Today at a glance</h3><span class="sample-tag">Sample metrics</span></div>
+        <div class="stat-grid">
+          <div class="stat"><div class="v">78<em>%</em></div><div class="l">Chair utilisation today</div><div class="bar"><i style="width:78%"></i></div></div>
+          <div class="stat"><div class="v">64<em>%</em></div><div class="l">Repeat-visit rate (sample)</div><div class="bar"><i style="width:64%"></i></div></div>
+          <div class="stat"><div class="v" id="stat-appts">9</div><div class="l">Appointments today</div></div>
+          <div class="stat"><div class="v" id="stat-checked">3</div><div class="l">Checked in so far</div></div>
+        </div>
+
+        <div class="sec-head"><h3>Today’s appointments</h3><button class="link-btn" data-go="clients">All clients</button></div>
+        <div class="stack" id="appt-list"></div>
+
+        <div class="sec-head"><h3>Recent customer activity</h3></div>
+        <div class="card" id="activity-list" style="padding:6px 17px"></div>
+
+        <div class="sec-head"><h3>Upcoming bookings</h3><button class="link-btn" data-go="booking">Book</button></div>
+        <div class="stack" id="upcoming-list"></div>
+      </section>
+
+      <!-- SCAN -->
+      <section class="screen" id="screen-scan" aria-label="Face scanning">
+        <div class="app-head">
+          <button class="icon-btn" id="scan-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="grow"><div class="kicker">Smart face scanning</div><h2 class="title" style="font-size:22px" id="scan-title">Customer consent</h2></div>
+          <span class="sample-tag">Simulated</span>
+        </div>
+        <div id="scan-body"></div>
+      </section>
+
+      <!-- CLIENTS / MANUAL LOOKUP -->
+      <section class="screen" id="screen-clients" aria-label="Customer lookup">
+        <div class="app-head">
+          <button class="icon-btn" data-go="dashboard" aria-label="Back to dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="grow"><div class="kicker">Manual lookup</div><h2 class="title" style="font-size:22px">Find a customer</h2></div>
+          <span class="sample-tag">Sample</span>
+        </div>
+        <p class="sub" style="margin-bottom:14px">The always-available alternative to scanning — search by name or phone number.</p>
+        <div class="searchbar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="client-search" type="search" placeholder="Search name or phone…" aria-label="Search customers by name or phone">
+        </div>
+        <div class="stack" id="client-list" style="margin-top:14px"></div>
+        <button class="btn btn-ghost" data-go="scan" style="margin-top:16px">Use face scan instead</button>
+      </section>
+
+      <!-- CUSTOMER PROFILE -->
+      <section class="screen" id="screen-profile" aria-label="Customer profile">
+        <div id="profile-body"></div>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="screen" id="screen-history" aria-label="Haircut history">
+        <div id="history-body"></div>
+      </section>
+
+      <!-- DISCOVER -->
+      <section class="screen" id="screen-discover" aria-label="AI hairstyle discovery">
+        <div class="app-head">
+          <div class="grow"><div class="kicker">AI hairstyle discovery</div><h2 class="title" style="font-size:22px">Find the next look</h2></div>
+          <span class="sample-tag">Sample AI</span>
+        </div>
+        <div id="face-analysis"></div>
+        <p class="sub" style="margin:16px 0 9px;font-weight:800;color:var(--ivory2)">Face shape</p>
+        <div class="chips" id="shape-chips"></div>
+        <div class="searchbar" style="margin-top:14px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="style-search" type="search" placeholder="Search styles…" aria-label="Search hairstyles">
+        </div>
+        <div class="chips" id="style-filters" style="margin:14px 0"></div>
+        <div class="style-grid" id="style-grid"></div>
+        <div class="notice lime" style="margin-top:16px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
+          <span>Recommendations and match scores in this prototype are <strong>sample data</strong> illustrating the concept — no real AI analysis is performed.</span>
+        </div>
+      </section>
+
+      <!-- STYLE DETAIL -->
+      <section class="screen" id="screen-style" aria-label="Hairstyle preview">
+        <div id="style-body"></div>
+      </section>
+
+      <!-- BOOKING -->
+      <section class="screen" id="screen-booking" aria-label="Appointment booking">
+        <div class="app-head">
+          <button class="icon-btn" id="booking-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="grow"><div class="kicker">Appointment booking</div><h2 class="title" style="font-size:22px">Book a visit</h2></div>
+          <span class="sample-tag">Demo</span>
+        </div>
+        <div id="booking-banner"></div>
+        <div class="sec-head" style="margin-top:8px"><h3>1 · Service</h3></div>
+        <div class="opt-grid" id="service-opts"></div>
+        <div class="sec-head"><h3>2 · Barber / stylist</h3></div>
+        <div class="opt-grid" id="barber-opts" style="grid-template-columns:1fr"></div>
+        <div class="sec-head"><h3>3 · Date</h3></div>
+        <div class="date-strip" id="date-strip"></div>
+        <div class="sec-head"><h3>4 · Time</h3><span class="small muted">Greyed = sample unavailable</span></div>
+        <div class="time-grid" id="time-grid"></div>
+        <div class="field" style="margin-top:20px">
+          <label for="booking-name">Customer name</label>
+          <input id="booking-name" type="text" placeholder="Who is the appointment for?">
+          <p class="err">Please add a customer name.</p>
+        </div>
+        <div class="summary" id="booking-summary" style="margin-bottom:14px"></div>
+        <p class="err" id="booking-err" style="display:none;color:var(--red);font-weight:800;font-size:13px;margin-bottom:10px"></p>
+        <button class="btn btn-lime" id="booking-confirm">Confirm demo booking</button>
+        <p class="small muted" style="text-align:center;margin-top:11px">Demo only — confirming does not book or store anything.</p>
+      </section>
+
+      <!-- BOOKING SUCCESS -->
+      <section class="screen" id="screen-success" aria-label="Booking confirmation">
+        <div id="success-body"></div>
+      </section>
+
+      <!-- CUSTOMER HOME -->
+      <section class="screen" id="screen-custhome" aria-label="Customer home">
+        <div id="custhome-body"></div>
+      </section>
+
+      <!-- CUSTOMER PROFILE / SETTINGS -->
+      <section class="screen" id="screen-custprofile" aria-label="My account and preferences">
+        <div id="custprofile-body"></div>
+      </section>
+
+      <nav class="bottomnav hidden" id="bottomnav" aria-label="App navigation"></nav>
+
+      <div class="sheet-wrap" id="sheet-wrap" role="dialog" aria-modal="true" aria-label="Panel">
+        <div class="sheet-bg" id="sheet-bg"></div>
+        <div class="sheet"><div class="grab"></div><div id="sheet-body"></div></div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ICONS={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 5a3.5 3.5 0 0 1 0 6.5M17.5 15.3c2 .6 3.4 2 4 4.7"/></svg>',
+ scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M3.5 12h17"/></svg>',
+ spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.5 3.3c0 6.2-8.5 11.2-8.5 11.2Z"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4.5 12.5 5 5 10-11"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 2.5V11c0 5-3 8.5-7 10-4-1.5-7-5-7-10V5.5L12 3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>',
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ repeat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4.5h-4.5"/></svg>',
+ scissors:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8 20 19M8.5 16.2 20 5"/></svg>'
+};
+
+/* ---------------- sample data ---------------- */
+const BARBERS=[
+ {id:"jordan",name:"Jordan Ellis",role:"Master Barber",note:"Fades & classic cuts"},
+ {id:"samir",name:"Samir Khan",role:"Fade Specialist",note:"Skin fades & beard design"},
+ {id:"ava",name:"Ava Laurent",role:"Creative Stylist",note:"Bobs, layers & colour"},
+ {id:"maya",name:"Maya Chen",role:"Stylist",note:"Curls & textured styles"}
+];
+const CUSTOMERS=[
+ {id:"marcus",name:"Marcus Reid",phone:"07700 900123",img:__IMGS["k3"],alt:"Marcus Reid with a short crop and shaped beard (sample customer)",
+  lastCut:"5 Dec 2026",visits:14,barber:"Jordan Ellis",face:"Oval",style:"Mid skin fade · textured crop",
+  prefs:["Grade 0.5 fade, blended into a textured crop","Natural hairline — no hard line-up","Matte clay finish, nothing shiny","Beard shaped and lined, length kept"],
+  notes:"Prefers a quieter chair and early appointments. Scalp is sensitive — avoid razor finish on the neckline.",
+  saved:["fade-crop","curly-fringe","skin-pomp"],
+  history:[
+   {date:"5 Dec 2026",title:"Mid skin fade · textured crop",img:__IMGS["k3"],len:"Top ≈ 3 cm · sides 0.5 grade",note:"Barber note: crop worked well with natural growth pattern. Rebook in 3 weeks.",barber:"Jordan Ellis"},
+   {date:"14 Nov 2026",title:"Low fade · short crop",img:__IMGS["k4"],len:"Top ≈ 2.5 cm · sides grade 1",note:"Barber note: tried a softer blend; customer preferred the sharper mid fade.",barber:"Jordan Ellis"},
+   {date:"24 Oct 2026",title:"Skin fade · pompadour",img:__IMGS["k5"],len:"Top ≈ 6 cm · sides skin",note:"Barber note: pompadour needed daily styling — too much upkeep for Marcus.",barber:"Samir Khan"}
+  ]},
+ {id:"sofia",name:"Sofia Bennett",phone:"07700 900456",img:__IMGS["k6"],alt:"Sofia Bennett with a sleek French bob (sample customer)",
+  lastCut:"18 Nov 2026",visits:9,barber:"Ava Laurent",face:"Heart",style:"French bob · blunt baseline",
+  prefs:["Chin-length bob, blunt baseline","Centre parting, tucked behind ears","Gloss finish, minimal heat styling","No layers above the jaw"],
+  notes:"Growing out a fringe. Colour is natural — no dye. Prefers Saturday mornings.",
+  saved:["french-bob","layered-bob"],
+  history:[
+   {date:"18 Nov 2026",title:"French bob · blunt baseline",img:__IMGS["k6"],len:"Chin length · no layers",note:"Stylist note: baseline sits perfectly at the jaw. Trim in 6 weeks.",barber:"Ava Laurent"},
+   {date:"7 Oct 2026",title:"Layered bob · soft fringe",img:__IMGS["k7"],len:"Just below chin · soft layers",note:"Stylist note: fringe grown out since; keep baseline blunt next time.",barber:"Ava Laurent"},
+   {date:"26 Aug 2026",title:"Espresso bob refresh",img:__IMGS["k8"],len:"Chin length",note:"Stylist note: gloss treatment added; shine held well.",barber:"Maya Chen"}
+  ]},
+ {id:"daniel",name:"Daniel Osei",phone:"07700 900789",img:__IMGS["k9"],alt:"Daniel Osei with a mid fade blended into a beard (sample customer)",
+  lastCut:"12 Dec 2026",visits:18,barber:"Samir Khan",face:"Square",style:"Mid fade · beard blend",
+  prefs:["Mid fade blended into the beard","Beard kept full, cheeks cleaned","Short textured top, forward finish","Hot towel finish every visit"],
+  notes:"Very regular — every 2 weeks. Likes to see the mirror check before the beard line is set.",
+  saved:["precision-fade","fade-crop"],
+  history:[
+   {date:"12 Dec 2026",title:"Mid fade · beard blend",img:__IMGS["k9"],len:"Top ≈ 2 cm · sides mid fade",note:"Barber note: blend into beard is the signature — keep the transition soft.",barber:"Samir Khan"},
+   {date:"28 Nov 2026",title:"High taper · short top",img:__IMGS["k10"],len:"Top ≈ 1.5 cm · high taper",note:"Barber note: taper grew out faster than expected; mid fade suits better.",barber:"Samir Khan"}
+  ]},
+ {id:"amara",name:"Amara Lewis",phone:"07700 900234",img:__IMGS["k11"],alt:"Amara Lewis with long layered hair (sample customer)",
+  lastCut:"2 Dec 2026",visits:7,barber:"Ava Laurent",face:"Oval",style:"Long layers · caramel dimension",
+  prefs:["Long layers, face-framing front pieces","Keep length below the shoulder blades","Caramel dimension, low-maintenance colour","Blow-out finish with soft bend"],
+  notes:"Sensitive to strong fragrance products. Books colour and cut together.",
+  saved:["long-layers","layered-bob"],
+  history:[
+   {date:"2 Dec 2026",title:"Long layers · caramel dimension",img:__IMGS["k11"],len:"Below shoulder blades · layered",note:"Stylist note: face-framing pieces lifted the whole shape. Gloss in 8 weeks.",barber:"Ava Laurent"},
+   {date:"14 Oct 2026",title:"Layer refresh · gloss",img:__IMGS["k7"],len:"Long · ends refreshed",note:"Stylist note: ends were dry — recommend leave-in conditioner.",barber:"Maya Chen"}
+  ]},
+ {id:"liam",name:"Liam Carter",phone:"07700 900567",img:__IMGS["k12"],alt:"Liam Carter with a textured quiff and fade (sample customer)",
+  lastCut:"9 Dec 2026",visits:11,barber:"Jordan Ellis",face:"Oblong",style:"Textured quiff · low fade",
+  prefs:["Textured quiff, volume at the front","Low fade, natural neckline","Pre-styler + matte paste routine","Sides kept tight for work"],
+  notes:"Asks about styling at home — show him the product amount each time.",
+  saved:["skin-pomp","curly-fringe","fade-crop"],
+  history:[
+   {date:"9 Dec 2026",title:"Textured quiff · low fade",img:__IMGS["k12"],len:"Top ≈ 7 cm · low fade",note:"Barber note: quiff height balanced his face shape well.",barber:"Jordan Ellis"},
+   {date:"18 Nov 2026",title:"Slicked back · mid fade",img:__IMGS["k13"],len:"Top ≈ 8 cm · mid fade",note:"Barber note: slicked look felt too formal for Liam — back to texture.",barber:"Jordan Ellis"}
+  ]},
+ {id:"noah",name:"Noah Williams",phone:"07700 900890",img:__IMGS["k2"],alt:"Noah Williams in the barber chair after a fresh cut (sample customer)",
+  lastCut:"21 Nov 2026",visits:6,barber:"Samir Khan",face:"Round",style:"Precision skin fade · crop",
+  prefs:["Sharp skin fade, defined edges","Short crop with forward fringe","Beard stubble kept even","Quick appointments — in and out"],
+  notes:"Often books on the day. Prefers the first chair by the window.",
+  saved:["precision-fade","messy-curls"],
+  history:[
+   {date:"21 Nov 2026",title:"Precision skin fade · crop",img:__IMGS["k2"],len:"Top ≈ 2.5 cm · skin fade",note:"Barber note: added height on top to balance round face shape.",barber:"Samir Khan"},
+   {date:"31 Oct 2026",title:"Buzz cut · line-up",img:__IMGS["k10"],len:"Grade 2 all over",note:"Barber note: simplest option; Noah missed having a style on top.",barber:"Samir Khan"}
+  ]}
+];
+const STYLES=[
+ {id:"fade-crop",name:"Textured Crop Fade",cat:"Fades",img:__IMGS["k4"],alt:"Man with a textured crop and skin fade",faces:["Oval","Square","Round"],maint:"Low upkeep",time:"35 min",desc:"Short textured top with a clean skin fade. The modern default — sharp for weeks, easy every morning.",tips:["Matte clay, pea-sized amount","Rebook every 3 weeks to keep the fade crisp"]},
+ {id:"skin-pomp",name:"Skin Fade Pompadour",cat:"Fades",img:__IMGS["k5"],alt:"Man with a high fade and styled pompadour",faces:["Oval","Oblong","Square"],maint:"Daily styling",time:"45 min",desc:"Height and polish up top, skin-tight sides. A statement cut that rewards a two-minute morning routine.",tips:["Blow-dry back before product","Water-based pomade for shine"]},
+ {id:"precision-fade",name:"Precision Skin Fade",cat:"Fades",img:__IMGS["k10"],alt:"Close-up of a precise skin fade haircut",faces:["Square","Round","Oval"],maint:"Low upkeep",time:"30 min",desc:"Razor-clean blend with defined edges. Built for customers who want it exact, every time.",tips:["Edges stay sharpest in week one","Beard blend completes the look"]},
+ {id:"curly-fringe",name:"Curly Fringe Crop",cat:"Curly",img:__IMGS["k14"],alt:"Man with a voluminous curly fringe crop",faces:["Oval","Heart","Oblong"],maint:"Medium upkeep",time:"40 min",desc:"Natural curl volume shaped forward, tapered at the sides. Works with the hair, not against it.",tips:["Curl cream on damp hair","Diffuse or air-dry — never brush dry"]},
+ {id:"messy-curls",name:"Messy Natural Curls",cat:"Curly",img:__IMGS["k15"],alt:"Man with messy natural curly hair",faces:["Oval","Square","Heart"],maint:"Medium upkeep",time:"40 min",desc:"Longer, lived-in curls with shape through the top. Relaxed, confident, unmistakably personal.",tips:["Leave-in conditioner daily","Trim shape every 5–6 weeks"]},
+ {id:"french-bob",name:"French Bob",cat:"Bob",img:__IMGS["k6"],alt:"Woman with a sleek chin-length French bob",faces:["Heart","Oval","Square"],maint:"Low upkeep",time:"50 min",desc:"Chin-length, blunt and effortlessly chic. Frames the jaw and needs almost no styling.",tips:["Tuck behind ears for the classic line","Gloss treatment keeps the shine"]},
+ {id:"layered-bob",name:"Glossy Layered Bob",cat:"Bob",img:__IMGS["k7"],alt:"Woman with a glossy short layered bob in a salon",faces:["Round","Heart","Oval"],maint:"Medium upkeep",time:"55 min",desc:"Soft layers and movement through a glossy bob — volume where it flatters, length where it counts.",tips:["Round-brush blow-dry for bounce","Layers refreshed every 6 weeks"]},
+ {id:"espresso-bob",name:"Espresso Blunt Bob",cat:"Bob",img:__IMGS["k8"],alt:"Woman with a sleek espresso-brown blunt bob",faces:["Oval","Square","Heart"],maint:"Low upkeep",time:"50 min",desc:"A glass-like blunt baseline in deep espresso tones. Minimal, precise, high impact.",tips:["Flat-iron finish for the glass effect","Heat protector every time"]},
+ {id:"long-layers",name:"Long Layers & Dimension",cat:"Long",img:__IMGS["k11"],alt:"Woman with long layered hair and caramel highlights",faces:["Oval","Round","Heart"],maint:"Medium upkeep",time:"75 min",desc:"Flowing layers with face-framing pieces and dimensional colour. Movement without losing length.",tips:["Face-framing pieces start at the cheekbone","Gloss between colour visits"]}
+];
+const SERVICES=[
+ {id:"cut",name:"Haircut & finish",dur:"45 min"},
+ {id:"fade-beard",name:"Fade + beard design",dur:"60 min"},
+ {id:"restyle",name:"Restyle consultation + cut",dur:"75 min"},
+ {id:"colour",name:"Colour & gloss",dur:"90 min"},
+ {id:"kids",name:"Young client cut (under 16)",dur:"30 min"},
+ {id:"treatment",name:"Scalp & hair treatment",dur:"40 min"}
+];
+let APPOINTMENTS=[
+ {time:"09:00",cust:"daniel",service:"Fade + beard design",status:"done"},
+ {time:"10:00",cust:"marcus",service:"Haircut & finish",status:"checked"},
+ {time:"11:30",cust:"liam",service:"Haircut & finish",status:"waiting"},
+ {time:"13:00",cust:"sofia",service:"Restyle consultation + cut",status:"waiting"},
+ {time:"14:30",cust:"noah",service:"Fade + beard design",status:"waiting"}
+];
+const UPCOMING=[
+ {when:"Tomorrow · 10:30",cust:"amara",service:"Colour & gloss with Ava Laurent"},
+ {when:"Tomorrow · 12:00",cust:"daniel",service:"Fade + beard design with Samir Khan"},
+ {when:"In 2 days · 09:00",cust:"sofia",service:"Haircut & finish with Ava Laurent"}
+];
+const ACTIVITY=[
+ {icon:"scan",text:"<b>Marcus Reid</b> checked in via consent scan",when:"12 min ago · sample"},
+ {icon:"heart",text:"<b>Sofia Bennett</b> saved the French Bob reference",when:"1 hr ago · sample"},
+ {icon:"repeat",text:"<b>Daniel Osei</b> rebooked “repeat this haircut”",when:"Yesterday · sample"},
+ {icon:"spark",text:"<b>Amara Lewis</b> viewed 4 AI style recommendations",when:"Yesterday · sample"}
+];
+
+/* ---------------- state ---------------- */
+const state={role:"barber",screen:"splash",customer:CUSTOMERS[0],style:STYLES[0],shape:"Oval",
+ favs:new Set(["french-bob","fade-crop"]),filter:"All",authMode:"login",
+ booking:{service:null,barber:null,date:null,time:null,note:null},
+ scanSubject:"marcus",consent:false,checkedExtra:0,
+ prefs:{reminders:true,suggestions:true,photoRef:true,length:"Keep current length",finish:"Matte / natural"}};
+const cust=id=>CUSTOMERS.find(c=>c.id===id);
+const styleById=id=>STYLES.find(s=>s.id===id);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+/* ---------------- navigation ---------------- */
+const NAVS={
+ barber:[["dashboard","Home","home"],["clients","Clients","users"],["scan","Scan","scan"],["discover","Styles","spark"],["booking","Book","cal"]],
+ customer:[["custhome","Home","home"],["history","History","clock"],["booking","Book","cal"],["discover","Styles","spark"],["custprofile","Profile","user"]]
+};
+function renderNav(){
+ const nav=$("#bottomnav");
+ nav.innerHTML=NAVS[state.role].map(([scr,label,ic],i)=>{
+   const center=i===2;
+   const on=state.screen===scr||(scr==="clients"&&state.screen==="profile")||(scr==="discover"&&state.screen==="style");
+   return `<button class="nav-item ${center?"center":""} ${on?"on":""}" data-nav="${scr}" aria-current="${on?"page":"false"}" aria-label="${label}">
+     ${center?`<span class="fab">${ICONS[ic]}</span>`:`${ICONS[ic]}`}<span>${label}</span></button>`;
+ }).join("");
+ nav.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{
+   if(b.dataset.nav==="history"){state.customer=cust("marcus");renderHistory("custhome");}
+   if(b.dataset.nav==="scan")resetScan();
+   go(b.dataset.nav);
+ }));
+}
+function go(screen){
+ state.screen=screen;
+ $$(".screen").forEach(s=>s.classList.toggle("active",s.id==="screen-"+screen));
+ const el=$("#screen-"+screen); if(el)el.scrollTop=0;
+ const noNav=["splash","onboard","auth"].includes(screen);
+ $("#bottomnav").classList.toggle("hidden",noNav);
+ renderNav(); closeSheet();
+}
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]"); if(g){if(g.dataset.go==="scan")resetScan();go(g.dataset.go);return;}
+ const j=e.target.closest("[data-jump]"); if(j){jump(j.dataset.jump);}
+});
+function jump(target){
+ if(target==="scan"){state.role="barber";resetScan();go("scan");}
+ else if(target==="dashboard"){state.role="barber";go("dashboard");}
+ else if(target==="custhome"){state.role="customer";state.customer=cust("marcus");renderCustHome();go("custhome");}
+ else if(target==="discover"){renderDiscover();go("discover");}
+ else go(target);
+ $("#phone").scrollIntoView({behavior:"smooth",block:"center"});
+}
+let toastTimer;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3600);}
+function openSheet(html){$("#sheet-body").innerHTML=html;$("#sheet-wrap").classList.add("open");}
+function closeSheet(){$("#sheet-wrap").classList.remove("open");}
+$("#sheet-bg").addEventListener("click",closeSheet);
+
+/* clock */
+function tick(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}).replace(/\s?[AP]M/i,"");}
+tick();setInterval(tick,30000);
+$("#dash-date").textContent=new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});
+</script>
+
+<script>
+"use strict";
+/* ---------------- onboarding ---------------- */
+const SLIDES=[
+ {img:__IMGS["k1"],alt:"Barber at work in an upscale barbershop",title:"Recognised in seconds, with consent",text:"A returning customer confirms consent, a quick scan finds their profile, and the chair-side guesswork disappears. Manual lookup is always one tap away."},
+ {img:__IMGS["k4"],alt:"Fresh skin fade haircut in profile",title:"Every cut, remembered",text:"Last haircut, photos, length notes, preferred barber and saved references — the full story of their style, ready before the cape goes on."},
+ {img:__IMGS["k6"],alt:"Woman with a sleek French bob hairstyle",title:"Choose the next look together",text:"Face-shape-aware AI recommendations and before-and-after previews turn “I don’t know, what do you think?” into a confident decision."}
+];
+let slide=0;
+function renderSlide(){
+ const s=SLIDES[slide];
+ $("#onboard-img").src=s.img;$("#onboard-img").alt=s.alt;
+ $("#onboard-title").textContent=s.title;$("#onboard-text").textContent=s.text;
+ $("#onboard-next").textContent=slide===SLIDES.length-1?"Get started":"Continue";
+ $("#onboard-back").style.display=slide===0?"none":"flex";
+ $("#onboard-dots").innerHTML=SLIDES.map((_,i)=>`<button class="${i===slide?"on":""}" data-slide="${i}" aria-label="Slide ${i+1}"><i></i></button>`).join("");
+ $$("#onboard-dots [data-slide]").forEach(b=>b.addEventListener("click",()=>{slide=+b.dataset.slide;renderSlide();}));
+}
+$("#onboard-next").addEventListener("click",()=>{if(slide<SLIDES.length-1){slide++;renderSlide();}else go("auth");});
+$("#onboard-back").addEventListener("click",()=>{if(slide>0){slide--;renderSlide();}});
+renderSlide();
+
+/* ---------------- auth ---------------- */
+function setAuthMode(mode){
+ state.authMode=mode;
+ $("#tab-login").classList.toggle("on",mode==="login");$("#tab-register").classList.toggle("on",mode==="register");
+ $("#tab-login").setAttribute("aria-selected",mode==="login");$("#tab-register").setAttribute("aria-selected",mode==="register");
+ $("#field-name").style.display=mode==="register"?"block":"none";
+ $("#auth-submit").textContent=mode==="register"?"Create demo account":"Sign in to demo";
+}
+$("#tab-login").addEventListener("click",()=>setAuthMode("login"));
+$("#tab-register").addEventListener("click",()=>setAuthMode("register"));
+function setRole(role){
+ state.role=role;
+ $("#role-barber").classList.toggle("on",role==="barber");$("#role-customer").classList.toggle("on",role==="customer");
+ $("#role-barber").setAttribute("aria-pressed",role==="barber");$("#role-customer").setAttribute("aria-pressed",role==="customer");
+}
+$("#role-barber").addEventListener("click",()=>setRole("barber"));
+$("#role-customer").addEventListener("click",()=>setRole("customer"));
+function enterApp(message){
+ if(state.role==="barber"){go("dashboard");}
+ else{state.customer=cust("marcus");renderCustHome();go("custhome");}
+ if(message)toast(message);
+}
+$("#auth-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("#auth-name").value.trim(),email=$("#auth-email").value.trim(),pass=$("#auth-pass").value;
+ let ok=true;
+ const mark=(id,bad)=>{$(id).classList.toggle("invalid",bad);if(bad)ok=false;};
+ mark("#field-name",state.authMode==="register"&&name.length<2);
+ mark("#field-email",!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
+ mark("#field-pass",pass.length<6);
+ if(!ok){toast("Please fix the highlighted fields.");return;}
+ enterApp(state.authMode==="register"
+   ?"Demo account created — nothing was sent or stored. Welcome to TRIMIQ."
+   :"Signed in to the demo — nothing was sent or stored.");
+});
+["auth-name","auth-email","auth-pass"].forEach(id=>$("#"+id).addEventListener("input",e=>e.target.closest(".field").classList.remove("invalid")));
+$("#forgot").addEventListener("click",()=>toast("Demo only — no password reset email is sent from this prototype."));
+$("#guest").addEventListener("click",()=>enterApp("Guest demo — explore freely. Nothing is stored."));
+
+/* ---------------- dashboard ---------------- */
+function apptRow(a){
+ const c=cust(a.cust);
+ const btn=a.status==="done"?`<span class="checkin done" aria-label="Completed">Done ✓</span>`
+   :a.status==="checked"?`<button class="checkin done" data-checkin="${a.time}" aria-label="${c.name} checked in — tap to undo">Checked in ✓</button>`
+   :`<button class="checkin" data-checkin="${a.time}">Check in</button>`;
+ return `<div class="appt">
+   <div class="time">${a.time}<span>${a.status==="done"?"done":a.status==="checked"?"in chair":"booked"}</span></div>
+   <img class="avatar" src="${c.img}" alt="${esc(c.alt)}" width="48" height="48" loading="eager">
+   <button class="grow" style="text-align:left;min-height:44px" data-open-customer="${c.id}" aria-label="Open ${c.name} profile">
+     <b style="display:block;font-size:14.5px">${c.name}</b>
+     <span class="small muted">${a.service} · last cut ${c.lastCut}</span>
+   </button>${btn}</div>`;
+}
+function renderDashboard(){
+ $("#appt-list").innerHTML=APPOINTMENTS.map(apptRow).join("");
+ $("#stat-checked").textContent=APPOINTMENTS.filter(a=>a.status==="checked"||a.status==="done").length;
+ $("#stat-appts").textContent=APPOINTMENTS.length;
+ $("#activity-list").innerHTML=ACTIVITY.map(a=>`<div class="activity"><span class="ic">${ICONS[a.icon]}</span>
+   <div class="grow"><div style="font-size:13.5px;line-height:1.5">${a.text}</div><div class="small muted">${a.when}</div></div></div>`).join("");
+ $("#upcoming-list").innerHTML=UPCOMING.map(u=>{const c=cust(u.cust);return `<div class="appt">
+   <img class="avatar" src="${c.img}" alt="${esc(c.alt)}" width="48" height="48" loading="eager">
+   <button class="grow" style="text-align:left;min-height:44px" data-open-customer="${c.id}" aria-label="Open ${c.name} profile">
+     <b style="display:block;font-size:14.5px">${c.name}</b><span class="small muted">${u.when} · ${u.service}</span></button>
+   <span class="sample-tag">Sample</span></div>`;}).join("");
+ $$("#screen-dashboard [data-checkin]").forEach(b=>b.addEventListener("click",()=>{
+   const a=APPOINTMENTS.find(x=>x.time===b.dataset.checkin);
+   a.status=a.status==="checked"?"waiting":"checked";
+   renderDashboard();
+   toast(a.status==="checked"
+     ?`${cust(a.cust).name} checked in (demo) — nothing was stored.`
+     :`${cust(a.cust).name} check-in undone (demo).`);
+ }));
+ bindCustomerOpeners($("#screen-dashboard"));
+}
+function bindCustomerOpeners(root){
+ root.querySelectorAll("[data-open-customer]").forEach(b=>b.addEventListener("click",()=>{
+   state.customer=cust(b.dataset.openCustomer);renderProfile();go("profile");
+ }));
+}
+$("#bell").addEventListener("click",()=>openSheet(`
+ <h3>Notifications</h3><p class="sub" style="margin-bottom:14px">Sample notifications for the prototype.</p>
+ <div class="stack">
+  <div class="card"><b>Marcus Reid is in the chair</b><p class="small muted" style="margin-top:4px">Checked in for 10:00 · consent scan used · sample</p></div>
+  <div class="card"><b>2 customers due a rebook</b><p class="small muted" style="margin-top:4px">Noah Williams (4 weeks) and Sofia Bennett (5 weeks) · sample</p></div>
+  <div class="card"><b>Chair 2 utilisation up</b><p class="small muted" style="margin-top:4px">Sample metric for demonstration only.</p></div>
+ </div>
+ <button class="btn btn-lime" style="margin-top:16px" onclick="closeSheet()">Done</button>`));
+$("#barber-menu").addEventListener("click",()=>openSheet(`
+ <h3>Jordan Ellis</h3><p class="sub" style="margin-bottom:16px">Master Barber · Chair 2 · sample account</p>
+ <button class="btn btn-ghost" id="sheet-switch" style="margin-bottom:10px">Switch to Customer mode</button>
+ <button class="btn btn-ghost" id="sheet-clients" style="margin-bottom:10px">View all clients</button>
+ <button class="btn btn-ghost" id="sheet-signout">Sign out (demo)</button>`));
+document.addEventListener("click",e=>{
+ if(e.target.id==="sheet-switch"){state.role="customer";state.customer=cust("marcus");renderCustHome();go("custhome");toast("Customer mode — viewing Marcus Reid’s sample account.");}
+ if(e.target.id==="sheet-clients"){go("clients");}
+ if(e.target.id==="sheet-signout"){go("auth");toast("Signed out of the demo. Nothing was stored.");}
+ if(e.target.id==="sheet-switch-barber"){state.role="barber";go("dashboard");toast("Barber mode — Jordan Ellis, Chair 2 (sample).");}
+});
+renderDashboard();
+
+/* ---------------- scan ---------------- */
+const LANDMARKS=[[38,30],[62,30],[50,44],[41,58],[59,58],[50,66],[34,46],[66,46],[50,24],[44,38],[56,38]];
+function resetScan(){state.consent=false;renderScanConsent();}
+function renderScanConsent(){
+ $("#scan-title").textContent="Customer consent";
+ const subj=cust(state.scanSubject);
+ $("#scan-body").innerHTML=`
+  <div class="notice lime" style="margin-bottom:14px">${ICONS.shield}
+    <span><strong>Simulated scan.</strong> This prototype does not access your camera, does not perform biometric identification, and stores no face data. It demonstrates the consent-first flow with sample customers.</span></div>
+  <p class="sub" style="font-weight:800;color:var(--ivory2);margin-bottom:9px">Demo subject (sample customer)</p>
+  <div class="chips" id="scan-subjects" style="margin-bottom:16px">
+    ${["marcus","sofia","daniel"].map(id=>{const c=cust(id);return `<button class="chip ${state.scanSubject===id?"on":""}" data-subject="${id}">${c.name}</button>`;}).join("")}
+  </div>
+  <div class="scan-stage compact">
+    <img class="face" src="${subj.img}" alt="${esc(subj.alt)}" loading="eager">
+    <div class="darken"></div><div class="face-frame"></div>
+    <div class="scan-hud"><div class="row"><span class="grow" style="font-size:13px;font-weight:800">Position face inside the frame</span><span class="pct">READY</span></div>
+    <p class="small muted" style="margin-top:4px">Sample image shown for the demo — no camera is used.</p></div>
+  </div>
+  <div class="card consent-row" style="margin-top:14px">
+    <div class="grow"><b style="font-size:14.5px">Customer consent confirmed</b>
+    <p class="small muted" style="margin-top:3px;line-height:1.55">The customer is present, understands their profile will be opened, and agrees to the scan.</p></div>
+    <button class="switch" id="consent-switch" aria-pressed="${state.consent}" aria-label="Customer consent confirmed"></button>
+  </div>
+  <div class="card" style="margin-top:11px">
+    ${["Consent can be withdrawn at any time","Manual lookup works just as well — scanning is optional","In production, profiles belong to the customer"].map(t=>`<div class="pref" style="margin-bottom:8px">${ICONS.check}<span>${t}</span></div>`).join("")}
+  </div>
+  <button class="btn btn-lime" id="scan-start" style="margin-top:16px" ${state.consent?"":"disabled"}>${ICONS.scan} Start simulated scan</button>
+  <button class="btn btn-ghost" data-go="clients" style="margin-top:10px">Use manual lookup instead</button>`;
+ $$("#scan-subjects [data-subject]").forEach(b=>b.addEventListener("click",()=>{state.scanSubject=b.dataset.subject;renderScanConsent();}));
+ $("#consent-switch").addEventListener("click",e=>{
+   state.consent=!state.consent;
+   e.currentTarget.setAttribute("aria-pressed",state.consent);
+   $("#scan-start").disabled=!state.consent;
+ });
+ $("#scan-start").addEventListener("click",runScan);
+}
+let scanTimers=[];
+function runScan(){
+ if(!state.consent)return;
+ $("#scan-title").textContent="Scanning…";
+ const subj=cust(state.scanSubject);
+ $("#scan-body").innerHTML=`
+  <div class="scan-stage scanning" id="scan-stage">
+    <img class="face" src="${subj.img}" alt="${esc(subj.alt)}" loading="eager">
+    <div class="darken"></div><div class="face-frame"></div><div class="scanline"></div>
+    ${LANDMARKS.map(([x,y],i)=>`<span class="landmark" style="left:${x}%;top:${y}%;transition-delay:${i*180}ms"></span>`).join("")}
+    <div class="scan-hud"><div class="row"><span class="grow" id="scan-status" style="font-size:13.5px;font-weight:800">Aligning face frame…</span><span class="pct" id="scan-pct">0%</span></div>
+    <div class="bar" style="margin-top:9px"><i id="scan-bar" style="width:0%"></i></div></div>
+  </div>
+  <div class="notice" style="margin-top:14px">${ICONS.info}<span>Simulated matching against <strong>sample profiles only</strong>. No biometric identification is happening and no face data is stored.</span></div>
+  <button class="btn btn-ghost" id="scan-cancel" style="margin-top:14px">Cancel scan</button>`;
+ const steps=[[18,"Mapping sample landmarks"],[46,"Checking consent record"],[72,"Searching sample profiles"],[100,"Match found"]];
+ let pct=0;
+ const iv=setInterval(()=>{
+   pct=Math.min(100,pct+4);
+   const bar=$("#scan-bar"),p=$("#scan-pct"),st=$("#scan-status");
+   if(!bar){clearInterval(iv);return;}
+   bar.style.width=pct+"%";p.textContent=pct+"%";
+   const step=steps.find(([n])=>pct<=n); if(step)st.textContent=step[1]+"…";
+   if(pct>=100){clearInterval(iv);scanTimers.push(setTimeout(renderScanResult,450));}
+ },110);
+ scanTimers.push(iv);
+ $("#scan-cancel").addEventListener("click",()=>{scanTimers.forEach(t=>{clearInterval(t);clearTimeout(t);});scanTimers=[];resetScan();toast("Scan cancelled. Nothing was captured or stored.");});
+}
+function renderScanResult(){
+ $("#scan-title").textContent="Customer identified";
+ const c=cust(state.scanSubject);
+ $("#scan-body").innerHTML=`
+  <div class="result-hero">
+    <div class="ring"><img src="${c.img}" alt="${esc(c.alt)}" loading="eager"></div>
+    <div class="kicker">Simulated match · sample profile</div>
+    <h3 style="font-family:var(--display);font-size:26px;margin:7px 0 5px">${c.name}</h3>
+    <p class="sub">${c.visits} visits · last cut ${c.lastCut} · prefers ${c.barber}</p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="pref">${ICONS.scissors}<span><b>Last style:</b> ${c.style}</span></div>
+    <div class="pref" style="margin-top:9px">${ICONS.spark}<span><b>Face shape (sample analysis):</b> ${c.face} — recommendations ready</span></div>
+    <div class="pref" style="margin-top:9px">${ICONS.shield}<span>Consent confirmed for this visit. No face data stored.</span></div>
+  </div>
+  <button class="btn btn-lime" id="scan-open" style="margin-top:16px">Open ${c.name.split(" ")[0]}’s profile</button>
+  <div class="row" style="margin-top:10px">
+    <button class="btn btn-ghost btn-sm grow" id="scan-again">Scan another</button>
+    <button class="btn btn-ghost btn-sm grow" data-go="clients">Not this customer</button>
+  </div>`;
+ $("#scan-open").addEventListener("click",()=>{state.customer=c;state.shape=c.face;renderProfile();go("profile");});
+ $("#scan-again").addEventListener("click",resetScan);
+}
+$("#scan-back").addEventListener("click",()=>go(state.role==="barber"?"dashboard":"custhome"));
+resetScan();
+
+/* ---------------- clients ---------------- */
+function renderClients(q=""){
+ const query=q.trim().toLowerCase();
+ const list=CUSTOMERS.filter(c=>!query||c.name.toLowerCase().includes(query)||c.phone.replace(/\s/g,"").includes(query.replace(/\s/g,"")));
+ $("#client-list").innerHTML=list.length?list.map(c=>`
+  <button class="client-row" data-open-customer="${c.id}" aria-label="Open ${c.name} profile">
+    <img class="avatar" src="${c.img}" alt="${esc(c.alt)}" width="54" height="54" loading="eager">
+    <span class="grow"><b style="display:block;font-size:15px">${c.name}</b>
+    <span class="small muted">${c.style}<br>Last cut ${c.lastCut} · ${c.visits} visits · ${c.phone}</span></span>
+    <span style="color:var(--lime);font-weight:900">›</span>
+  </button>`).join("")
+  :`<div class="empty">No sample customer matches “${esc(q)}”.<br>Try a name like Marcus, or a phone starting 07700.</div>`;
+ bindCustomerOpeners($("#client-list"));
+}
+$("#client-search").addEventListener("input",e=>renderClients(e.target.value));
+renderClients();
+
+/* ---------------- profile ---------------- */
+function renderProfile(){
+ const c=state.customer;
+ $("#profile-body").innerHTML=`
+  <div class="app-head">
+    <button class="icon-btn" data-go="${state.role==="barber"?"clients":"custhome"}" aria-label="Back">${ICONS.back}</button>
+    <div class="grow"><div class="kicker">Customer profile</div><h2 class="title" style="font-size:20px">${c.name}</h2></div>
+    <span class="sample-tag">Sample</span>
+  </div>
+  <div class="profile-hero">
+    <img src="${c.img}" alt="${esc(c.alt)}" loading="eager"><div class="veil"></div>
+    <div class="txt"><h2>${c.name}</h2>
+    <p class="small" style="color:var(--ivory2)">${c.style} · ${c.phone}</p></div>
+  </div>
+  <div class="meta-grid">
+    <div class="meta"><div class="l">Last haircut</div><div class="v">${c.lastCut}</div></div>
+    <div class="meta"><div class="l">Total visits</div><div class="v">${c.visits} visits</div></div>
+    <div class="meta"><div class="l">Preferred barber</div><div class="v">${c.barber}</div></div>
+    <div class="meta"><div class="l">Face shape · sample</div><div class="v">${c.face}</div></div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn btn-lime btn-sm grow" id="prof-book">Book next visit</button>
+    <button class="btn btn-ghost btn-sm grow" id="prof-history">Haircut history</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn btn-ghost btn-sm grow" id="prof-styles">AI style ideas</button>
+    <button class="btn btn-ghost btn-sm grow" id="prof-msg">Message (demo)</button>
+  </div>
+  <div class="sec-head"><h3>Preferences</h3><button class="link-btn" id="prof-edit">Edit notes</button></div>
+  <div class="card pref-list">${c.prefs.map(p=>`<div class="pref">${ICONS.check}<span>${p}</span></div>`).join("")}</div>
+  <div class="sec-head"><h3>Barber notes</h3></div>
+  <div class="card"><p style="font-size:14px;line-height:1.65;color:var(--ivory2)" id="prof-notes">${esc(c.notes)}</p></div>
+  <div class="sec-head"><h3>Saved style references</h3><button class="link-btn" id="prof-all-styles">Browse all</button></div>
+  <div class="ref-row">${c.saved.map(id=>{const s=styleById(id);return `<button data-style="${s.id}" aria-label="View ${s.name}"><img src="${s.img}" alt="${esc(s.alt)}" loading="eager"><span>${s.name}</span></button>`;}).join("")}</div>
+  <div class="notice lime" style="margin-top:18px">${ICONS.shield}<span>Profile opened with customer consent (simulated). In production the customer controls this record and can withdraw consent at any time.</span></div>`;
+ $("#prof-book").addEventListener("click",()=>{startBooking({name:c.name,note:`Next visit for ${c.name} — last style: ${c.style}`});});
+ $("#prof-history").addEventListener("click",()=>{renderHistory("profile");go("history");});
+ $("#prof-styles").addEventListener("click",()=>{state.shape=c.face;renderDiscover();go("discover");});
+ $("#prof-all-styles").addEventListener("click",()=>{state.shape=c.face;renderDiscover();go("discover");});
+ $("#prof-msg").addEventListener("click",()=>toast(`Demo only — no message was sent to ${c.name}.`));
+ $("#prof-edit").addEventListener("click",()=>openSheet(`
+   <h3>Edit barber notes</h3><p class="sub" style="margin-bottom:14px">Demo edit — saved only on this screen, nothing is stored.</p>
+   <div class="field"><label for="notes-input">Notes for ${c.name}</label>
+   <textarea id="notes-input">${esc(c.notes)}</textarea></div>
+   <button class="btn btn-lime" id="notes-save">Save demo notes</button>`));
+ $$("#profile-body [data-style]").forEach(b=>b.addEventListener("click",()=>openStyle(b.dataset.style)));
+}
+document.addEventListener("click",e=>{
+ if(e.target.id==="notes-save"){
+   const v=$("#notes-input").value.trim();
+   if(v.length<4){toast("Please write a little more before saving.");return;}
+   state.customer.notes=v;closeSheet();renderProfile();toast("Notes updated for this demo session — nothing stored.");
+ }
+});
+
+/* ---------------- history ---------------- */
+function renderHistory(backTo){
+ const c=state.customer;
+ $("#history-body").innerHTML=`
+  <div class="app-head">
+    <button class="icon-btn" data-go="${backTo||"profile"}" aria-label="Back">${ICONS.back}</button>
+    <div class="grow"><div class="kicker">Haircut history</div><h2 class="title" style="font-size:21px">${c.name}</h2>
+    <div class="sub" style="margin:0">${c.visits} visits · prefers ${c.barber}</div></div>
+    <span class="sample-tag">Sample</span>
+  </div>
+  <div class="timeline">
+   ${c.history.map((h,i)=>`<div class="t-item"><div class="t-card">
+     <img src="${h.img}" alt="${esc(h.title)} — sample haircut photo" loading="eager">
+     <div class="grow">
+       <div class="kicker" style="font-size:9.5px">${h.date} · ${h.barber}</div>
+       <h4>${h.title}</h4>
+       <p><b style="color:var(--ivory2)">Length:</b> ${h.len}</p>
+       <p>${h.note}</p>
+       <button class="repeat" data-repeat="${i}">${ICONS.repeat} Repeat this haircut</button>
+     </div></div></div>`).join("")}
+  </div>
+  <button class="btn btn-ghost" id="hist-styles" style="margin-top:18px">Try something new — AI style ideas</button>`;
+ $$("#history-body [data-repeat]").forEach(b=>b.addEventListener("click",()=>{
+   const h=c.history[+b.dataset.repeat];
+   startBooking({name:c.name,note:`Repeating: ${h.title} (${h.date}) — ${h.len}`,service:"cut"});
+ }));
+ $("#hist-styles").addEventListener("click",()=>{state.shape=c.face;renderDiscover();go("discover");});
+}
+</script>
+
+<script>
+"use strict";
+/* ---------------- discover / styles ---------------- */
+const SHAPES=["Oval","Square","Round","Heart","Oblong"];
+const FILTERS=["All","Fades","Curly","Bob","Long","Favourites"];
+function matchScore(s){return s.faces.includes(state.shape)?88+((s.id.length*7)%11):72+((s.id.length*5)%13);}
+function renderDiscover(){
+ const c=state.customer;
+ $("#face-analysis").innerHTML=`
+  <div class="face-analysis">
+    <div class="shape">${state.shape}<br>face</div>
+    <div class="grow">
+      <div class="kicker">Face-shape analysis · sample</div>
+      <b style="display:block;font-family:var(--display);font-size:16.5px;margin:5px 0">${state.shape} face shape</b>
+      <p class="small muted" style="line-height:1.6">For ${c.name}. Styles are re-ranked for ${/^[aeiou]/i.test(state.shape)?"an":"a"} ${state.shape.toLowerCase()} face — balanced proportions, height where it helps, softness where it flatters. Sample analysis for the prototype.</p>
+    </div>
+  </div>`;
+ $("#shape-chips").innerHTML=SHAPES.map(s=>`<button class="chip ${state.shape===s?"on":""}" data-shape="${s}" aria-pressed="${state.shape===s}">${s}</button>`).join("");
+ $$("#shape-chips [data-shape]").forEach(b=>b.addEventListener("click",()=>{state.shape=b.dataset.shape;renderDiscover();}));
+ $("#style-filters").innerHTML=FILTERS.map(f=>`<button class="chip ${state.filter===f?"on":""}" data-filter="${f}" aria-pressed="${state.filter===f}">${f==="Favourites"?"♥ Favourites":f}</button>`).join("");
+ $$("#style-filters [data-filter]").forEach(b=>b.addEventListener("click",()=>{state.filter=b.dataset.filter;renderDiscover();}));
+ renderStyleGrid($("#style-search").value||"");
+}
+function renderStyleGrid(q=""){
+ const query=q.trim().toLowerCase();
+ let list=STYLES.filter(s=>(state.filter==="All"||s.cat===state.filter||(state.filter==="Favourites"&&state.favs.has(s.id)))
+   &&(!query||s.name.toLowerCase().includes(query)||s.cat.toLowerCase().includes(query)));
+ list=[...list].sort((a,b)=>matchScore(b)-matchScore(a));
+ $("#style-grid").innerHTML=list.length?list.map(s=>`
+  <div class="style-card" role="button" tabindex="0" data-style-card="${s.id}" aria-label="Preview ${s.name}">
+    <img src="${s.img}" alt="${esc(s.alt)}" loading="eager">
+    <span class="match">${matchScore(s)}% sample match</span>
+    <button class="heart ${state.favs.has(s.id)?"on":""}" data-fav="${s.id}" aria-label="${state.favs.has(s.id)?"Remove":"Save"} ${s.name} ${state.favs.has(s.id)?"from":"to"} favourites" aria-pressed="${state.favs.has(s.id)}">${ICONS.heart}</button>
+    <div class="body"><h4>${s.name}</h4><p>${s.cat} · ${s.maint} · ${s.time}<br>Suits ${s.faces.join(", ")} faces</p></div>
+  </div>`).join("")
+  :`<div class="empty" style="grid-column:1/-1">${state.filter==="Favourites"?"No favourites yet — tap the heart on any style to save it here.":"No styles match your search. Try “fade”, “bob” or “curly”."}</div>`;
+ $$("#style-grid [data-style-card]").forEach(card=>{
+   const open=()=>openStyle(card.dataset.styleCard);
+   card.addEventListener("click",e=>{if(!e.target.closest("[data-fav]"))open();});
+   card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+ });
+ bindFavs($("#style-grid"));
+}
+function bindFavs(root){
+ root.querySelectorAll("[data-fav]").forEach(b=>b.addEventListener("click",e=>{
+   e.stopPropagation();
+   const id=b.dataset.fav;
+   if(state.favs.has(id)){state.favs.delete(id);toast(`${styleById(id).name} removed from favourites (demo).`);}
+   else{state.favs.add(id);toast(`${styleById(id).name} saved to favourites (demo — nothing stored).`);}
+   if(state.screen==="discover")renderDiscover();
+   if(state.screen==="style")openStyle(id,true);
+   if(state.screen==="custprofile")renderCustProfile();
+ }));
+}
+$("#style-search").addEventListener("input",e=>renderStyleGrid(e.target.value));
+
+function openStyle(id,keepScroll){
+ const s=styleById(id);state.style=s;
+ const c=state.customer, fav=state.favs.has(s.id);
+ $("#style-body").innerHTML=`
+  <div class="app-head">
+    <button class="icon-btn" data-go="discover" aria-label="Back to hairstyles">${ICONS.back}</button>
+    <div class="grow"><div class="kicker">AI hairstyle preview · simulated</div><h2 class="title" style="font-size:21px">${s.name}</h2></div>
+    <button class="icon-btn" data-fav="${s.id}" aria-label="${fav?"Remove from":"Save to"} favourites" aria-pressed="${fav}" style="color:${fav?"var(--lime)":"var(--ivory)"}">${ICONS.heart}</button>
+  </div>
+  <div class="ba" id="ba">
+    <img class="before" src="${c.img}" alt="Before — ${esc(c.name)} current style (sample)" loading="eager">
+    <div class="after-wrap" id="ba-after" style="clip-path:inset(0 0 0 50%)">
+      <img src="${s.img}" alt="After — simulated ${esc(s.name)} preview" loading="eager">
+    </div>
+    <span class="tag-b">Before</span><span class="tag-a">AI preview</span>
+    <div class="divider" id="ba-divider" style="left:50%"></div>
+    <div class="knob" id="ba-knob" style="left:50%" aria-hidden="true">‹ ›</div>
+    <input type="range" id="ba-range" min="0" max="100" value="50" aria-label="Before and after comparison slider">
+  </div>
+  <p class="small muted" style="text-align:center;margin-top:10px">Drag to compare · simulated visualisation using sample photos — not a real AI render of ${c.name.split(" ")[0]}.</p>
+  <div class="meta-grid">
+    <div class="meta"><div class="l">Sample match</div><div class="v">${matchScore(s)}% for ${state.shape} face</div></div>
+    <div class="meta"><div class="l">Upkeep</div><div class="v">${s.maint} · ${s.time}</div></div>
+    <div class="meta"><div class="l">Category</div><div class="v">${s.cat}</div></div>
+    <div class="meta"><div class="l">Suits</div><div class="v">${s.faces.join(", ")} faces</div></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <p style="font-size:14.5px;line-height:1.7;color:var(--ivory2)">${s.desc}</p>
+    <div style="margin-top:12px">${s.tips.map(t=>`<div class="pref" style="margin-bottom:8px">${ICONS.check}<span>${t}</span></div>`).join("")}</div>
+  </div>
+  <button class="btn btn-lime" id="style-book" style="margin-top:16px">Book this style</button>
+  <div class="row" style="margin-top:10px">
+    <button class="btn btn-ghost btn-sm grow" id="style-show">Show to barber</button>
+    <button class="btn btn-ghost btn-sm grow" data-fav="${s.id}">${fav?"♥ Saved":"♡ Save favourite"}</button>
+  </div>`;
+ const range=$("#ba-range");
+ const update=()=>{const v=range.value;$("#ba-after").style.clipPath=`inset(0 0 0 ${v}%)`;$("#ba-divider").style.left=v+"%";$("#ba-knob").style.left=v+"%";};
+ range.addEventListener("input",update);update();
+ $("#style-book").addEventListener("click",()=>startBooking({name:c.name,note:`Style chosen in AI discovery: ${s.name} (${matchScore(s)}% sample match for ${state.shape} face)`,service:"restyle"}));
+ $("#style-show").addEventListener("click",()=>openSheet(`
+   <h3>${s.name}</h3><p class="sub" style="margin-bottom:14px">Reference for the chair — ${c.name} · ${state.shape} face · sample</p>
+   <img src="${s.img}" alt="${esc(s.alt)}" loading="eager" style="width:100%;height:340px;object-fit:cover;object-position:center 18%;border-radius:20px;border:1px solid var(--line)">
+   <p class="small muted" style="margin-top:12px;line-height:1.6">${s.desc} Upkeep: ${s.maint.toLowerCase()} · appointment ${s.time}.</p>
+   <button class="btn btn-lime" style="margin-top:14px" onclick="closeSheet()">Done</button>`));
+ bindFavs($("#style-body"));
+ if(!keepScroll)go("style"); else {state.screen="style";renderNav();}
+}
+renderDiscover();
+
+/* ---------------- booking ---------------- */
+const TIMES=["09:00","09:45","10:30","11:15","12:00","13:00","13:45","14:30","15:15","16:00","16:45","17:30"];
+const TAKEN=new Set(["10:30","13:00","16:00"]);
+function nextDays(n){
+ const out=[],d=new Date();
+ for(let i=1;i<=n;i++){const x=new Date(d);x.setDate(d.getDate()+i);out.push(x);}
+ return out;
+}
+function fmtDate(d){return d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"});}
+function startBooking(opts={}){
+ state.booking={service:opts.service||null,barber:null,date:null,time:null,note:opts.note||null};
+ if(opts.name)$("#booking-name").value=opts.name;
+ renderBooking();go("booking");
+}
+function renderBooking(){
+ const b=state.booking;
+ $("#booking-banner").innerHTML=b.note?`<div class="notice lime" style="margin-bottom:16px">${ICONS.spark}<span>${esc(b.note)}</span></div>`:"";
+ $("#service-opts").innerHTML=SERVICES.map(s=>`<button class="opt ${b.service===s.id?"on":""}" data-service="${s.id}" aria-pressed="${b.service===s.id}"><b>${s.name}</b><span>${s.dur} · price confirmed by salon</span></button>`).join("");
+ $("#barber-opts").innerHTML=BARBERS.map(x=>`<button class="opt barber-opt ${b.barber===x.id?"on":""}" data-barber="${x.id}" aria-pressed="${b.barber===x.id}">
+   <span class="initials">${x.name.split(" ").map(w=>w[0]).join("")}</span>
+   <span class="grow"><b>${x.name}</b><span>${x.role} · ${x.note}</span></span>
+   ${b.barber===x.id?`<span style="color:var(--lime)">${ICONS.check}</span>`:""}</button>`).join("");
+ $("#date-strip").innerHTML=nextDays(7).map((d,i)=>`<button class="date-cell ${b.date===i?"on":""}" data-date="${i}" aria-pressed="${b.date===i}" aria-label="${fmtDate(d)}">
+   <span>${d.toLocaleDateString([],{weekday:"short"})}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString([],{month:"short"})}</span></button>`).join("");
+ $("#time-grid").innerHTML=TIMES.map(t=>`<button class="time-cell ${b.time===t?"on":""}" data-time="${t}" ${TAKEN.has(t)?"disabled":""} aria-pressed="${b.time===t}" aria-label="${t}${TAKEN.has(t)?" unavailable (sample)":""}">${t}</button>`).join("");
+ $$("#service-opts [data-service]").forEach(x=>x.addEventListener("click",()=>{b.service=x.dataset.service;renderBooking();}));
+ $$("#barber-opts [data-barber]").forEach(x=>x.addEventListener("click",()=>{b.barber=x.dataset.barber;renderBooking();}));
+ $$("#date-strip [data-date]").forEach(x=>x.addEventListener("click",()=>{b.date=+x.dataset.date;renderBooking();}));
+ $$("#time-grid [data-time]").forEach(x=>x.addEventListener("click",()=>{b.time=x.dataset.time;renderBooking();}));
+ const svc=SERVICES.find(s=>s.id===b.service),bar=BARBERS.find(x=>x.id===b.barber);
+ const date=b.date===null?null:nextDays(7)[b.date];
+ $("#booking-summary").innerHTML=`
+   <div class="kicker" style="margin-bottom:6px">Booking summary · demo</div>
+   <div class="line"><span>Service</span><b>${svc?svc.name+" ("+svc.dur+")":"Not chosen yet"}</b></div>
+   <div class="line"><span>Barber / stylist</span><b>${bar?bar.name:"Not chosen yet"}</b></div>
+   <div class="line"><span>When</span><b>${date?fmtDate(date):"Pick a date"}${b.time?" · "+b.time:" · pick a time"}</b></div>
+   <div class="line"><span>Price</span><b>Confirmed by the salon</b></div>`;
+}
+$("#booking-back").addEventListener("click",()=>go(state.role==="barber"?"dashboard":"custhome"));
+$("#booking-confirm").addEventListener("click",()=>{
+ const b=state.booking,name=$("#booking-name").value.trim();
+ const missing=[];
+ if(!b.service)missing.push("a service");
+ if(!b.barber)missing.push("a barber / stylist");
+ if(b.date===null)missing.push("a date");
+ if(!b.time)missing.push("a time");
+ $("#booking-name").closest(".field").classList.toggle("invalid",name.length<2);
+ const err=$("#booking-err");
+ if(missing.length||name.length<2){
+   err.style.display="block";
+   err.textContent="Almost there — please choose "+(missing.join(", ")||"")+(missing.length&&name.length<2?" and ":"")+(name.length<2?"add the customer name":"")+".";
+   $("#screen-booking").scrollTo({top:0,behavior:"smooth"});
+   return;
+ }
+ err.style.display="none";
+ const svc=SERVICES.find(s=>s.id===b.service),bar=BARBERS.find(x=>x.id===b.barber),date=nextDays(7)[b.date];
+ const ref="TRIM-DEMO-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ $("#success-body").innerHTML=`
+  <div style="text-align:center;padding-top:16px">
+    <div class="success-mark">${ICONS.check}</div>
+    <div class="kicker">Demo confirmation</div>
+    <h2 class="title" style="margin:8px 0">You’re booked in, ${esc(name.split(" ")[0])}</h2>
+    <p class="sub">Reference <b style="color:var(--lime);font-family:var(--mono)">${ref}</b> · sample booking</p>
+  </div>
+  <div class="summary" style="margin-top:20px">
+    <div class="line"><span>Customer</span><b>${esc(name)}</b></div>
+    <div class="line"><span>Service</span><b>${svc.name} (${svc.dur})</b></div>
+    <div class="line"><span>Barber / stylist</span><b>${bar.name}</b></div>
+    <div class="line"><span>When</span><b>${fmtDate(date)} · ${b.time}</b></div>
+    ${b.note?`<div class="line"><span>Note</span><b>${esc(b.note)}</b></div>`:""}
+  </div>
+  <div class="notice" style="margin-top:16px">${ICONS.info}<span><strong>Demo only:</strong> nothing was actually booked, sent or stored. In production this would confirm with the salon and add a reminder.</span></div>
+  <button class="btn btn-lime" id="success-home" style="margin-top:18px">Back to ${state.role==="barber"?"dashboard":"home"}</button>
+  <button class="btn btn-ghost" id="success-again" style="margin-top:10px">Make another demo booking</button>`;
+ go("success");
+ $("#success-home").addEventListener("click",()=>go(state.role==="barber"?"dashboard":"custhome"));
+ $("#success-again").addEventListener("click",()=>startBooking({name}));
+});
+renderBooking();
+
+/* ---------------- customer home ---------------- */
+function renderCustHome(){
+ const c=cust("marcus");state.customer=c;
+ const favStyles=[...state.favs].map(styleById).filter(Boolean);
+ $("#custhome-body").innerHTML=`
+  <div class="app-head">
+    <img class="avatar" src="${c.img}" alt="${esc(c.alt)}" width="48" height="48" loading="eager">
+    <div class="grow"><div class="kicker">Customer account · sample</div>
+    <h2 class="title" style="font-size:21px">Hello, Marcus</h2>
+    <div class="sub" style="margin:0">${c.visits} visits · prefers ${c.barber}</div></div>
+    <button class="icon-btn" id="cust-bell" aria-label="Notifications">${ICONS.spark}<span class="badge">1</span></button>
+  </div>
+  <div class="next-appt">
+    <img src="__IMGS[k0]" alt="Inside the barbershop (sample)" loading="eager"><div class="veil"></div>
+    <div class="txt"><div class="kicker">Next appointment · sample</div>
+    <b style="display:block;font-family:var(--display);font-size:19px;margin:5px 0">Haircut &amp; finish with Jordan</b>
+    <p class="small" style="color:var(--ivory2)">In 6 days · 10:00 · repeating your mid skin fade &amp; textured crop</p></div>
+  </div>
+  <div class="quick-grid" style="margin-top:14px">
+    <button class="quick" id="q-book">${ICONS.cal}Book</button>
+    <button class="quick" id="q-history">${ICONS.clock}History</button>
+    <button class="quick" id="q-styles">${ICONS.spark}AI styles</button>
+    <button class="quick" id="q-prefs">${ICONS.user}Preferences</button>
+  </div>
+  <div class="sec-head"><h3>Your last cut</h3><button class="link-btn" id="cust-all-history">Full history</button></div>
+  <div class="t-card">
+    <img src="${c.history[0].img}" alt="${esc(c.history[0].title)} — sample photo" loading="eager">
+    <div class="grow"><div class="kicker" style="font-size:9.5px">${c.history[0].date} · ${c.history[0].barber}</div>
+    <h4>${c.history[0].title}</h4><p>${c.history[0].len}</p>
+    <button class="repeat" id="cust-repeat">${ICONS.repeat} Repeat this haircut</button></div>
+  </div>
+  <div class="sec-head"><h3>Recommended for your ${c.face.toLowerCase()} face</h3><button class="link-btn" id="cust-all-styles">See all</button></div>
+  <div class="style-grid">${[...STYLES].sort((a,b)=>matchScore(b)-matchScore(a)).slice(0,2).map(s=>`
+    <div class="style-card" role="button" tabindex="0" data-style-card="${s.id}" aria-label="Preview ${s.name}">
+      <img src="${s.img}" alt="${esc(s.alt)}" loading="eager"><span class="match">${matchScore(s)}% sample match</span>
+      <button class="heart ${state.favs.has(s.id)?"on":""}" data-fav="${s.id}" aria-label="Save ${s.name} to favourites" aria-pressed="${state.favs.has(s.id)}">${ICONS.heart}</button>
+      <div class="body"><h4>${s.name}</h4><p>${s.maint} · ${s.time}</p></div></div>`).join("")}
+  </div>
+  <div class="sec-head"><h3>Saved favourites</h3><span class="sample-tag">${favStyles.length} saved</span></div>
+  ${favStyles.length?`<div class="ref-row">${favStyles.slice(0,3).map(s=>`<button data-style="${s.id}" aria-label="View ${s.name}"><img src="${s.img}" alt="${esc(s.alt)}" loading="eager"><span>${s.name}</span></button>`).join("")}</div>`
+    :`<div class="empty">No favourites yet. Tap the heart on any style in AI discovery to save it.</div>`}
+  <div class="notice lime" style="margin-top:18px">${ICONS.shield}<span>Your profile is yours. Scanning only opens it with your consent, and you can switch it off in Preferences.</span></div>`;
+ $("#cust-bell").addEventListener("click",()=>toast("Sample reminder: your next appointment is in 6 days at 10:00."));
+ $("#q-book").addEventListener("click",()=>startBooking({name:c.name}));
+ $("#q-history").addEventListener("click",()=>{renderHistory("custhome");go("history");});
+ $("#q-styles").addEventListener("click",()=>{state.shape=c.face;renderDiscover();go("discover");});
+ $("#q-prefs").addEventListener("click",()=>{renderCustProfile();go("custprofile");});
+ $("#cust-all-history").addEventListener("click",()=>{renderHistory("custhome");go("history");});
+ $("#cust-all-styles").addEventListener("click",()=>{state.shape=c.face;renderDiscover();go("discover");});
+ $("#cust-repeat").addEventListener("click",()=>startBooking({name:c.name,note:`Repeating: ${c.history[0].title} (${c.history[0].date})`,service:"cut"}));
+ $$("#custhome-body [data-style]").forEach(b=>b.addEventListener("click",()=>openStyle(b.dataset.style)));
+ $$("#custhome-body [data-style-card]").forEach(card=>card.addEventListener("click",e=>{if(!e.target.closest("[data-fav]"))openStyle(card.dataset.styleCard);}));
+ bindFavs($("#custhome-body"));
+}
+
+/* ---------------- customer profile / settings ---------------- */
+function renderCustProfile(){
+ const c=cust("marcus");
+ const favStyles=[...state.favs].map(styleById).filter(Boolean);
+ const p=state.prefs;
+ const row=(key,title,desc)=>`<div class="setting-row"><div class="grow"><b>${title}</b><span>${desc}</span></div>
+   <button class="switch" data-pref="${key}" aria-pressed="${p[key]}" aria-label="${title}"></button></div>`;
+ $("#custprofile-body").innerHTML=`
+  <div class="app-head">
+    <img class="avatar" src="${c.img}" alt="${esc(c.alt)}" width="52" height="52" loading="eager">
+    <div class="grow"><div class="kicker">My account · sample</div>
+    <h2 class="title" style="font-size:21px">${c.name}</h2>
+    <div class="sub" style="margin:0">${c.phone} · ${c.visits} visits</div></div>
+    <span class="sample-tag">Demo</span>
+  </div>
+  <div class="meta-grid" style="margin-top:0">
+    <div class="meta"><div class="l">Preferred barber</div><div class="v">${c.barber}</div></div>
+    <div class="meta"><div class="l">Face shape · sample</div><div class="v">${c.face}</div></div>
+    <div class="meta"><div class="l">Last haircut</div><div class="v">${c.lastCut}</div></div>
+    <div class="meta"><div class="l">Usual style</div><div class="v">${c.style}</div></div>
+  </div>
+  <div class="sec-head"><h3>Favourite hairstyles</h3><button class="link-btn" id="cp-browse">Browse styles</button></div>
+  ${favStyles.length?`<div class="stack">${favStyles.map(s=>`<div class="appt">
+      <img class="avatar" src="${s.img}" alt="${esc(s.alt)}" width="48" height="48" loading="eager" style="border-radius:14px">
+      <button class="grow" style="text-align:left;min-height:44px" data-style="${s.id}" aria-label="View ${s.name}">
+      <b style="display:block;font-size:14.5px">${s.name}</b><span class="small muted">${s.cat} · ${s.maint} · ${matchScore(s)}% sample match</span></button>
+      <button class="heart ${state.favs.has(s.id)?"on":""}" data-fav="${s.id}" aria-label="Remove ${s.name} from favourites" style="position:static;background:var(--panel2)">${ICONS.heart}</button>
+    </div>`).join("")}</div>`
+    :`<div class="empty">No favourites yet — save styles from AI discovery and they will appear here.</div>`}
+  <div class="sec-head"><h3>Grooming preferences</h3></div>
+  <div class="field"><label for="pref-length">Preferred length</label>
+    <select id="pref-length">${["Keep current length","Go shorter next time","Growing it out","Open to barber’s advice"].map(o=>`<option ${p.length===o?"selected":""}>${o}</option>`).join("")}</select></div>
+  <div class="field"><label for="pref-finish">Preferred finish</label>
+    <select id="pref-finish">${["Matte / natural","Shine / polished","Textured & messy","Slicked back"].map(o=>`<option ${p.finish===o?"selected":""}>${o}</option>`).join("")}</select></div>
+  <div class="card" style="padding:4px 17px">
+    ${row("reminders","Appointment reminders","A nudge before your visit and when a rebook is due.")}
+    ${row("suggestions","AI style suggestions","New recommendations matched to your face shape.")}
+    ${row("photoRef","Consent to profile recognition","Allow the salon to open your profile with a consent scan. Turn off any time — manual lookup still works.")}
+  </div>
+  <button class="btn btn-lime" id="cp-save" style="margin-top:16px">Save preferences (demo)</button>
+  <button class="btn btn-ghost" id="sheet-switch-barber" style="margin-top:10px">Switch to Barber mode</button>
+  <button class="btn btn-ghost" id="cp-signout" style="margin-top:10px">Sign out (demo)</button>
+  <p class="small muted" style="text-align:center;margin-top:14px;line-height:1.6">Demo account — preferences are kept only on this screen.<br>Nothing is sent or stored.</p>`;
+ $$("#custprofile-body [data-pref]").forEach(b=>b.addEventListener("click",()=>{
+   const k=b.dataset.pref;p[k]=!p[k];b.setAttribute("aria-pressed",p[k]);
+   if(k==="photoRef")toast(p[k]?"Recognition consent on (demo). The salon still asks before every scan.":"Recognition consent off (demo). Manual lookup will be used instead.");
+ }));
+ $$("#custprofile-body [data-style]").forEach(b=>b.addEventListener("click",()=>openStyle(b.dataset.style)));
+ bindFavs($("#custprofile-body"));
+ $("#cp-browse").addEventListener("click",()=>{state.shape=c.face;renderDiscover();go("discover");});
+ $("#cp-save").addEventListener("click",()=>{
+   p.length=$("#pref-length").value;p.finish=$("#pref-finish").value;
+   toast("Preferences saved for this demo session — nothing was stored.");
+ });
+ $("#cp-signout").addEventListener("click",()=>{go("auth");toast("Signed out of the demo. Nothing was stored.");});
+}
+renderCustHome();renderCustProfile();renderProfile();renderHistory("profile");
+go("splash");
+</script>
+</body>
+</html>
